@@ -99,8 +99,6 @@ Feito por [Rafael Bittencourt](https://github.com/rafabittt) (TabView · by [raf
 
 Atualizações pelo [Sparkle](https://sparkle-project.org) (licença MIT).
 
-Inspirado na ideia de prévias de janelas no Dock de apps como DockDoor e HyperDock; nenhum código deles é usado.
-
 ## Licença
 
 MIT. Veja [LICENSE](LICENSE).
