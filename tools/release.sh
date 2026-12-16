@@ -26,7 +26,7 @@ PROFILE=${NOTARY_PROFILE:-legroom-notary}
 NOTARIZE=1
 [[ "${1:-}" == "--no-notary" ]] && NOTARIZE=0
 
-if ! security find-identity -v -p codesigning | grep -qF "$IDENTITY"; then
+if ! grep -qF "$IDENTITY" <<<"$(security find-identity -v -p codesigning)"; then
   echo "✗ No '$IDENTITY' certificate in the Keychain." >&2
   exit 1
 fi
@@ -62,8 +62,9 @@ SHORT=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Con
 BUNDLE_BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist")
 [[ $SHORT == "$VERSION" && $BUNDLE_BUILD == "$BUILD" ]] || { echo "✗ app says $SHORT ($BUNDLE_BUILD), expected $VERSION ($BUILD)" >&2; exit 1; }
 codesign --verify --deep --strict --verbose=2 "$APP"
-codesign -dvv "$APP" 2>&1 | grep -E "^(Authority=Developer ID Application|TeamIdentifier|Runtime Version|Timestamp)"
-codesign -dvv "$APP" 2>&1 | grep -q "flags=.*runtime" || { echo "✗ Hardened Runtime missing" >&2; exit 1; }
+SIGNATURE=$(codesign -dvv "$APP" 2>&1)   # captured first: `| grep -q` + pipefail fails on SIGPIPE
+grep -E "^(Authority=Developer ID Application|TeamIdentifier|Runtime Version|Timestamp)" <<<"$SIGNATURE"
+grep -q "flags=.*runtime" <<<"$SIGNATURE" || { echo "✗ Hardened Runtime missing" >&2; exit 1; }
 codesign -dvv "$APP/Contents/Frameworks/Sparkle.framework" 2>&1 | grep -E "^Authority=Developer ID Application"
 
 echo "▸ DMG"
