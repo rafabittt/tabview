@@ -6,6 +6,19 @@
     <description>TabView updates</description>
     <language>en</language>
     <item>
+      <title>TabView 0.1.3</title>
+      <pubDate>Wed, 16 Dec 2026 17:03:20 GMT</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tabview/releases/tag/v0.1.3</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<ul>
+<li>Hidden helper windows that apps keep off every desktop (for example a window an app uses for calls) no longer show up as "Other Desktop".</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tabview/releases/download/v0.1.3/TabView.dmg" length="2384492" type="application/octet-stream" sparkle:edSignature="yjdYzpX9anVvgFQ/LZDBueQoLBKyWXxOZSH5lgm9tgircPdgeOxJZP9nZv8IhUcCULzDs2BEAviXikZt5NBhCA=="/>
+    </item>
+    <item>
       <title>TabView 0.1.2</title>
       <pubDate>Wed, 16 Dec 2026 16:45:40 GMT</pubDate>
       <sparkle:version>3</sparkle:version>
