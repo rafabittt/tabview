@@ -5,9 +5,10 @@ import ScreenCaptureKit
 ///
 /// Pictures come from ScreenCaptureKit's one-shot screenshot API, requested at thumbnail size,
 /// never as a video stream. They are kept in memory only (about 50 MB at most) and cleared
-/// when the Mac wakes. Minimized windows and windows on other desktops can't be captured, so
-/// they show their last picture if there is one; `rememberVisible` takes those pictures
-/// ahead of time, each time a desktop comes on screen.
+/// when the Mac wakes. ScreenCaptureKit can't capture minimized windows or windows on other
+/// desktops, so those come from `WindowServerCapture` (the window server's last drawn picture).
+/// When that isn't available they show their last picture if there is one; `rememberVisible`
+/// takes those pictures ahead of time, each time a desktop comes on screen.
 final class ThumbnailStore {
     static let shared = ThumbnailStore()
 
@@ -42,24 +43,29 @@ final class ThumbnailStore {
         running = nil
     }
 
-    /// Captures `windows` (number and frame in points) fitted into `box` points, calling
-    /// `deliver` on the main thread for each picture as it arrives. A new call cancels the last one.
-    func capture(_ windows: [(number: CGWindowID, frame: CGRect)], box: CGSize, scale: CGFloat,
+    /// Captures `windows` (number, frame in points, and whether it is off screen: minimized or
+    /// on another desktop) fitted into `box` points, calling `deliver` on the main thread for
+    /// each picture as it arrives. A new call cancels the last one.
+    func capture(_ windows: [(number: CGWindowID, frame: CGRect, offScreen: Bool)], box: CGSize, scale: CGFloat,
                  deliver: @escaping @MainActor (CGWindowID, CGImage) -> Void) {
         cancel()
         guard !windows.isEmpty, CGPreflightScreenCaptureAccess() else { return }
         running = Task.detached(priority: .userInitiated) { [weak self] in
-            guard let content = try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false) else {
-                return
-            }
-            let available = Dictionary(content.windows.map { ($0.windowID, $0) }, uniquingKeysWith: { first, _ in first })
+            let needsKit = windows.contains { !$0.offScreen }
+            let content = needsKit ? try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false) : nil
+            let available = Dictionary((content?.windows ?? []).map { ($0.windowID, $0) }, uniquingKeysWith: { first, _ in first })
             await withTaskGroup(of: Void.self) { group in
                 for window in windows {
-                    guard let scWindow = available[window.number] else { continue }
                     group.addTask {
-                        guard !Task.isCancelled,
-                              let image = await Self.shoot(scWindow, frame: window.frame, box: box, scale: scale),
-                              !Task.isCancelled else { return }
+                        guard !Task.isCancelled else { return }
+                        var image: CGImage?
+                        if !window.offScreen, let scWindow = available[window.number] {
+                            image = await Self.shoot(scWindow, frame: window.frame, box: box, scale: scale)
+                        }
+                        if image == nil {
+                            image = WindowServerCapture.thumbnail(of: window.number, box: box, scale: scale)
+                        }
+                        guard let image, !Task.isCancelled else { return }
                         self?.store(image, for: window.number)
                         await deliver(window.number, image)
                     }

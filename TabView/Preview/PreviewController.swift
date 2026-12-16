@@ -215,8 +215,8 @@ final class PreviewController {
 
         if case .cards(let size) = style {
             let shownToken = generation
-            let targets = windows.filter { !$0.isMinimized && !$0.isOnOtherSpace }.compactMap { window in
-                window.windowNumber.map { (number: $0, frame: window.frame) }
+            let targets = windows.compactMap { window in
+                window.windowNumber.map { (number: $0, frame: window.frame, offScreen: window.isMinimized || window.isOnOtherSpace) }
             }
             ThumbnailStore.shared.capture(targets, box: size.box, scale: screen.backingScaleFactor) { [weak self] number, image in
                 guard let self, self.generation == shownToken else { return }

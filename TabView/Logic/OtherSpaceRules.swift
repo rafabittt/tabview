@@ -23,4 +23,24 @@ enum OtherSpaceRules {
         withUnsafeBytes(of: elementID.littleEndian) { data.append(contentsOf: $0) }
         return data
     }
+
+    /// True when a picture's bytes are (almost) all dark zero: the window server had nothing
+    /// drawn for the window. Samples every 97th byte, so it stays fast on large pictures.
+    static func looksEmpty(bytes: UnsafeBufferPointer<UInt8>) -> Bool {
+        var bright = 0
+        var index = 0
+        while index < bytes.count {
+            if bytes[index] > 8 { bright += 1; if bright >= 10 { return false } }
+            index += 97
+        }
+        return true
+    }
+
+    /// Pixel size of a `width` x `height` picture shrunk (never enlarged) to fit `box` points
+    /// at `scale` pixels per point, keeping its shape.
+    static func fittedPixels(width: Int, height: Int, box: CGSize, scale: CGFloat) -> (width: Int, height: Int) {
+        guard width > 0, height > 0, box.width > 0, box.height > 0, scale > 0 else { return (max(width, 1), max(height, 1)) }
+        let fit = min(box.width * scale / CGFloat(width), box.height * scale / CGFloat(height), 1)
+        return (max(1, Int((CGFloat(width) * fit).rounded())), max(1, Int((CGFloat(height) * fit).rounded())))
+    }
 }

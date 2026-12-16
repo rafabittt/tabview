@@ -62,8 +62,8 @@ O TabView não coleta nada. O único acesso à internet é a busca de atualizaç
 ## O que ele não faz
 
 - Não substitui o alternador de apps (Command-Tab) e não tem widgets.
-- Usa só APIs públicas do macOS, com duas exceções opcionais, buscadas na hora de usar: `_AXUIElementGetWindow` encontra o número de uma janela (sem ela, as janelas são comparadas por posição e título), e `_AXUIElementCreateWithRemoteToken` encontra janelas em outras mesas (Spaces) e em tela cheia (sem ela, aparecem só as janelas da mesa atual e as minimizadas).
-- Janelas de outras mesas mostram a imagem da última vez que estiveram na tela, com a marca "Outra mesa": o macOS não deixa os apps tirarem uma nova. Clicar numa delas leva você até a mesa dela.
+- Usa só APIs públicas do macOS, com três exceções opcionais, buscadas na hora de usar: `_AXUIElementGetWindow` encontra o número de uma janela (sem ela, as janelas são comparadas por posição e título), `_AXUIElementCreateWithRemoteToken` encontra janelas em outras mesas (Spaces) e em tela cheia (sem ela, aparecem só as janelas da mesa atual e as minimizadas), e `SLSHWCaptureWindowList` tira a imagem de janelas minimizadas e de outras mesas (sem ela, elas mostram a imagem da última vez que estiveram na tela).
+- Janelas de outras mesas e em tela cheia aparecem com a marca "Outra mesa" e com a imagem, mesmo se foram abertas antes do TabView. Clicar numa delas leva você até a mesa dela.
 
 ## Requisitos
 
