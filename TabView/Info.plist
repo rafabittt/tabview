@@ -32,5 +32,15 @@
 	<string>© 2026 Rafael Bittencourt. MIT License.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/rafabittt/tabview/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>NflgF7VNoNBnvw7rPgAZHFKjIpDc9lGa1Z9uuZGtP0w=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 </dict>
 </plist>

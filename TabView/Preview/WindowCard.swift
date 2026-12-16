@@ -50,7 +50,7 @@ struct WindowCard: View {
             inside ? model.mouseEntered(entry.id) : model.mouseExited(entry.id)
         })
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(entry.isMinimized ? "\(entry.title), minimized" : entry.title)
+        .accessibilityLabel(entry.isMinimized ? String(localized: "\(entry.title), minimized") : entry.title)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { model.onChoose(entry) }
     }
@@ -123,7 +123,7 @@ struct WindowRow: View {
         })
         .help(entry.title)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(entry.isMinimized ? "\(entry.title), minimized" : entry.title)
+        .accessibilityLabel(entry.isMinimized ? String(localized: "\(entry.title), minimized") : entry.title)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { model.onChoose(entry) }
     }
@@ -157,9 +157,9 @@ struct WindowControls: View {
     var body: some View {
         HStack(spacing: 5) {
             if !entry.isMinimized {
-                ControlButton(symbol: "minus", label: "Minimize window") { model.onMinimize(entry) }
+                ControlButton(symbol: "minus", label: String(localized: "Minimize window")) { model.onMinimize(entry) }
             }
-            ControlButton(symbol: "xmark", label: "Close window") { model.onClose(entry) }
+            ControlButton(symbol: "xmark", label: String(localized: "Close window")) { model.onClose(entry) }
         }
     }
 }

@@ -23,16 +23,16 @@ struct OnboardingView: View {
             }
 
             VStack(spacing: 10) {
-                StepCard(number: 1, title: "Allow Accessibility",
-                         detail: "Lets TabView notice which Dock icon you are pointing at, list that app's windows and bring the one you pick to the front. TabView starts working the moment you allow it.",
-                         granted: permissions.accessibility, buttonTitle: "Open System Settings",
+                StepCard(number: 1, title: String(localized: "Allow Accessibility"),
+                         detail: String(localized: "Lets TabView notice which Dock icon you are pointing at, list that app's windows and bring the one you pick to the front. TabView starts working the moment you allow it."),
+                         granted: permissions.accessibility, buttonTitle: String(localized: "Open System Settings"),
                          action: permissions.requestAccessibility)
-                StepCard(number: 2, title: "Allow Screen Recording",
-                         detail: "Lets TabView take small pictures of your windows for the previews. Nothing is saved to disk or sent anywhere. Without it you get a list of window titles instead.",
-                         granted: permissions.screenRecording, buttonTitle: "Open System Settings",
+                StepCard(number: 2, title: String(localized: "Allow Screen Recording"),
+                         detail: String(localized: "Lets TabView take small pictures of your windows for the previews. Nothing is saved to disk or sent anywhere. Without it you get a list of window titles instead."),
+                         granted: permissions.screenRecording, buttonTitle: String(localized: "Open System Settings"),
                          action: permissions.requestScreenRecording,
-                         note: permissions.screenRecording ? nil : "After allowing it, macOS may ask to quit and reopen TabView.",
-                         secondary: permissions.screenRecording ? nil : ("Reopen TabView", Permissions.relaunch))
+                         note: permissions.screenRecording ? nil : String(localized: "After allowing it, macOS may ask to quit and reopen TabView."),
+                         secondary: permissions.screenRecording ? nil : (String(localized: "Reopen TabView"), Permissions.relaunch))
                     .opacity(permissions.accessibility ? 1 : 0.55)
             }
 
@@ -105,7 +105,7 @@ private struct StepCard: View {
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.04)))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.08)))
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Step \(number): \(title)")
+        .accessibilityLabel(String(localized: "Step \(number): \(title)"))
     }
 }
 

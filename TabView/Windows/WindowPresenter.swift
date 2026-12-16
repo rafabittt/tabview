@@ -10,14 +10,14 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
 
     func showSettings() {
         if settings == nil {
-            settings = makeWindow(title: "TabView Settings", view: SettingsView())
+            settings = makeWindow(title: String(localized: "TabView Settings"), view: SettingsView())
         }
         bringForward(settings)
     }
 
     func showOnboarding() {
         if onboarding == nil {
-            onboarding = makeWindow(title: "Welcome to TabView", view: OnboardingView(onDone: { [weak self] in
+            onboarding = makeWindow(title: String(localized: "Welcome to TabView"), view: OnboardingView(onDone: { [weak self] in
                 Preferences.shared.finishedOnboarding = true
                 self?.onboarding?.close()
             }))

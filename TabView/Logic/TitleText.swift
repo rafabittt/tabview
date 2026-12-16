@@ -24,7 +24,11 @@ enum TitleText {
 
     /// "1 window", "3 windows", "2 windows, 1 minimized".
     static func windowCount(total: Int, minimized: Int) -> String {
-        let base = total == 1 ? "1 window" : "\(total) windows"
-        return minimized > 0 ? "\(base), \(minimized) minimized" : base
+        let base = total == 1 ? String(localized: "1 window") : String(localized: "\(total) windows")
+        switch minimized {
+        case 0: return base
+        case 1: return String(localized: "\(base), 1 minimized")
+        default: return String(localized: "\(base), \(minimized) minimized")
+        }
     }
 }

@@ -66,20 +66,24 @@ struct SettingsView: View {
             }
 
             Section("Permissions") {
-                PermissionRow(title: "Accessibility", detail: "Required to see the Dock and bring windows forward.",
+                PermissionRow(title: String(localized: "Accessibility"), detail: String(localized: "Required to see the Dock and bring windows forward."),
                               granted: permissions.accessibility) { permissions.requestAccessibility() }
-                PermissionRow(title: "Screen Recording", detail: "For thumbnails. Without it you see window titles.",
+                PermissionRow(title: String(localized: "Screen Recording"), detail: String(localized: "For thumbnails. Without it you see window titles."),
                               granted: permissions.screenRecording) { permissions.requestScreenRecording() }
+            }
+
+            Section("Updates") {
+                UpdatesRow()
             }
 
             Section {
                 HStack {
-                    Text("TabView \(Bundle.main.shortVersion)")
+                    AuthorSignature()
                     Spacer()
-                    Text("Free and open source")
+                    Text("Version \(Bundle.main.shortVersion) · Free and open source")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -127,7 +131,7 @@ private struct AddExclusionMenu: View {
                 .filter { $0.activationPolicy == .regular && !prefs.exclusions.contains($0.bundleIdentifier) }
                 .sorted { ($0.localizedName ?? "") .localizedStandardCompare($1.localizedName ?? "") == .orderedAscending }
             ForEach(running, id: \.processIdentifier) { app in
-                Button(app.localizedName ?? app.bundleIdentifier ?? "App") {
+                Button(app.localizedName ?? app.bundleIdentifier ?? String(localized: "App")) {
                     if let id = app.bundleIdentifier { prefs.exclusions.insert(id) }
                 }
             }
@@ -144,7 +148,7 @@ private struct AddExclusionMenu: View {
         panel.allowedContentTypes = [.application]
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowsMultipleSelection = true
-        panel.prompt = "Exclude"
+        panel.prompt = String(localized: "Exclude")
         guard panel.runModal() == .OK else { return }
         for url in panel.urls {
             if let id = Bundle(url: url)?.bundleIdentifier { prefs.exclusions.insert(id) }
@@ -176,6 +180,41 @@ struct PermissionRow: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityValue(granted ? "Allowed" : "Not allowed")
+    }
+}
+
+/// "Check for updates automatically" and "Check Now", mirroring Sparkle's own setting.
+private struct UpdatesRow: View {
+    @ObservedObject var updates = Updates.shared
+
+    var body: some View {
+        Toggle(isOn: Binding(get: { updates.automaticallyChecks }, set: { updates.automaticallyChecks = $0 })) {
+            Text("Check for updates automatically")
+            Text("Once a day. Updates are signed and notarized releases from GitHub.")
+        }
+        HStack {
+            if let version = updates.notice.version {
+                Text("TabView \(version) is available.")
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button("Check for Updates…") { updates.checkForUpdates() }
+        }
+    }
+}
+
+/// Who makes TabView, linking to the developer's GitHub profile.
+struct AuthorSignature: View {
+    var body: some View {
+        Link(destination: Developer.profile) {
+            Text("TabView · by **rafabittt**")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .buttonStyle(.plain)
+        .help("github.com/rafabittt")
+        .accessibilityHint(Text("Opens the developer's GitHub profile"))
     }
 }
 

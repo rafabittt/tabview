@@ -1,0 +1,878 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@, %lld minimized": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$lld minimized"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$lld minimizadas"
+          }
+        }
+      }
+    },
+    "%@, 1 minimized": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 1 minimizada"
+          }
+        }
+      }
+    },
+    "%@, minimized": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, minimizada"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld ms before the first preview": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms antes da primeira prévia"
+          }
+        }
+      }
+    },
+    "%lld windows": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld janelas"
+          }
+        }
+      }
+    },
+    "0": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        }
+      }
+    },
+    "1 s": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 s"
+          }
+        }
+      }
+    },
+    "1 window": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 janela"
+          }
+        }
+      }
+    },
+    "A new version of TabView is available": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há uma versão nova do TabView"
+          }
+        }
+      }
+    },
+    "About TabView": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre o TabView"
+          }
+        }
+      }
+    },
+    "Accessibility": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acessibilidade"
+          }
+        }
+      }
+    },
+    "Add App": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar App"
+          }
+        }
+      }
+    },
+    "After allowing it, macOS may ask to quit and reopen TabView.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de permitir, o macOS pode pedir para fechar e abrir o TabView de novo."
+          }
+        }
+      }
+    },
+    "Allow Accessibility": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir Acessibilidade"
+          }
+        }
+      }
+    },
+    "Allow Screen Recording": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir Gravação de Tela"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "Arrow keys, Return and Esc": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setas, Return e Esc"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar Atualizações…"
+          }
+        }
+      }
+    },
+    "Check for updates automatically": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar atualizações automaticamente"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher…"
+          }
+        }
+      }
+    },
+    "Close window": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechar janela"
+          }
+        }
+      }
+    },
+    "Developed by %@": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenvolvido por %@"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Enjoying TabView?": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está gostando do TabView?"
+          }
+        }
+      }
+    },
+    "Exclude": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir"
+          }
+        }
+      }
+    },
+    "For thumbnails. Without it you see window titles.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para as miniaturas. Sem ela, você vê os títulos das janelas."
+          }
+        }
+      }
+    },
+    "Hover an app in the Dock to see its windows.\nFree and open source under the MIT License.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe o mouse sobre um app no Dock para ver as janelas dele.\nGrátis e open source, com licença MIT."
+          }
+        }
+      }
+    },
+    "Hover delay": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera ao passar o mouse"
+          }
+        }
+      }
+    },
+    "I Already Did": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já Dei"
+          }
+        }
+      }
+    },
+    "Large": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois"
+          }
+        }
+      }
+    },
+    "Lets TabView notice which Dock icon you are pointing at, list that app's windows and bring the one you pick to the front. TabView starts working the moment you allow it.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixa o TabView perceber em qual ícone do Dock o mouse está, listar as janelas desse app e trazer para a frente a que você escolher. O TabView começa a funcionar assim que você permite."
+          }
+        }
+      }
+    },
+    "Lets TabView take small pictures of your windows for the previews. Nothing is saved to disk or sent anywhere. Without it you get a list of window titles instead.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixa o TabView tirar pequenas fotos das suas janelas para as prévias. Nada é salvo no disco nem enviado para lugar nenhum. Sem ela, você vê uma lista com os títulos das janelas."
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Média"
+          }
+        }
+      }
+    },
+    "Minimize window": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimizar janela"
+          }
+        }
+      }
+    },
+    "Minimized": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimizada"
+          }
+        }
+      }
+    },
+    "Needs Accessibility permission": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisa da permissão de Acessibilidade"
+          }
+        }
+      }
+    },
+    "Never preview": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca mostrar prévia"
+          }
+        }
+      }
+    },
+    "No excluded apps": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum app excluído"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora Não"
+          }
+        }
+      }
+    },
+    "Not allowed": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não permitido"
+          }
+        }
+      }
+    },
+    "Not installed": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não instalado"
+          }
+        }
+      }
+    },
+    "Not yet": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não"
+          }
+        }
+      }
+    },
+    "On — hover an app in the Dock": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado — passe o mouse sobre um app no Dock"
+          }
+        }
+      }
+    },
+    "On — titles only (no Screen Recording)": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado — só títulos (sem Gravação de Tela)"
+          }
+        }
+      }
+    },
+    "Once a day. Updates are signed and notarized releases from GitHub.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma vez por dia. As atualizações são versões assinadas e notarizadas do GitHub."
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes do Sistema"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ao iniciar sessão"
+          }
+        }
+      }
+    },
+    "Opens at once": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre na hora"
+          }
+        }
+      }
+    },
+    "Opens the developer's GitHub profile": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre o perfil do desenvolvedor no GitHub"
+          }
+        }
+      }
+    },
+    "Pause Previews": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar Prévias"
+          }
+        }
+      }
+    },
+    "Pause previews": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar prévias"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissões"
+          }
+        }
+      }
+    },
+    "Point at an app in the Dock to see its windows. Click one to bring it forward.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aponte para um app no Dock para ver as janelas dele. Clique em uma para trazê-la para a frente."
+          }
+        }
+      }
+    },
+    "Previews": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévias"
+          }
+        }
+      }
+    },
+    "Previews are paused": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As prévias estão pausadas"
+          }
+        }
+      }
+    },
+    "Quit TabView": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerrar o TabView"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover %@"
+          }
+        }
+      }
+    },
+    "Remove from the list": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover da lista"
+          }
+        }
+      }
+    },
+    "Reopen TabView": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir o TabView"
+          }
+        }
+      }
+    },
+    "Required to see the Dock and bring windows forward.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necessária para ver o Dock e trazer janelas para a frente."
+          }
+        }
+      }
+    },
+    "Screen Recording": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravação de Tela"
+          }
+        }
+      }
+    },
+    "Set Up Permissions…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar Permissões…"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes…"
+          }
+        }
+      }
+    },
+    "Show up to %lld before scrolling": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar até %lld antes de rolar"
+          }
+        }
+      }
+    },
+    "Small": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequena"
+          }
+        }
+      }
+    },
+    "Star on GitHub": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar Star no GitHub"
+          }
+        }
+      }
+    },
+    "Step %lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Step %1$lld: %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passo %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "TabView %@ is available.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TabView %@ está disponível."
+          }
+        }
+      }
+    },
+    "TabView Settings": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes do TabView"
+          }
+        }
+      }
+    },
+    "TabView is free and open source. A star on GitHub helps more people find it.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TabView é grátis e open source. Uma star no GitHub ajuda mais gente a encontrá-lo."
+          }
+        }
+      }
+    },
+    "TabView is paused": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TabView está pausado"
+          }
+        }
+      }
+    },
+    "TabView needs Accessibility permission": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TabView precisa da permissão de Acessibilidade"
+          }
+        }
+      }
+    },
+    "TabView · by **rafabittt**": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TabView · by **rafabittt**"
+          }
+        }
+      }
+    },
+    "The new version is already downloaded": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A versão nova já foi baixada"
+          }
+        }
+      }
+    },
+    "Thumbnail size": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho da miniatura"
+          }
+        }
+      }
+    },
+    "Update to %@ and Restart": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar para a %@ e Reiniciar"
+          }
+        }
+      }
+    },
+    "Update to %@ and Restart…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar para a %@ e Reiniciar…"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizações"
+          }
+        }
+      }
+    },
+    "Version %@ · Free and open source": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão %@ · Grátis e open source"
+          }
+        }
+      }
+    },
+    "Welcome to TabView": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas ao TabView"
+          }
+        }
+      }
+    },
+    "While a preview is open. Your app keeps the keyboard focus.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enquanto uma prévia está aberta. O seu app continua com o foco do teclado."
+          }
+        }
+      }
+    },
+    "You can change this later in System Settings › Privacy & Security.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode mudar isso depois em Ajustes do Sistema › Privacidade e Segurança."
+          }
+        }
+      }
+    },
+    "github.com/rafabittt": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "github.com/rafabittt"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

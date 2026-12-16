@@ -4,7 +4,13 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  # English is the development language; pt-BR lives in the String Catalog (Localizable.xcstrings)
   developmentLanguage: en
+packages:
+  # Sparkle: in-app updates for apps distributed outside the App Store
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.11.0
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -21,6 +27,8 @@ settings:
     SWIFT_STRICT_CONCURRENCY: minimal
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
   configs:
     Debug:
       # Local development with the maintainer's Apple Development certificate. Without it:
@@ -53,6 +61,17 @@ targets:
         NSPrincipalClass: NSApplication
         NSHighResolutionCapable: true
         NSHumanReadableCopyright: "© 2026 Rafael Bittencourt. MIT License."
+        # Sparkle: update feed in the GitHub repo and the public half of the signing key
+        SUFeedURL: https://raw.githubusercontent.com/rafabittt/tabview/main/appcast.xml
+        SUPublicEDKey: NflgF7VNoNBnvw7rPgAZHFKjIpDc9lGa1Z9uuZGtP0w=
+        # checks once a day without asking first (can be turned off in Settings)
+        SUEnableAutomaticChecks: true
+        # check the update's EdDSA signature before unpacking it, not after
+        SUVerifyUpdateBeforeExtraction: true
+        # updates are only ever the app itself, never an installer package
+        SUAllowsPackageUpdates: false
+    dependencies:
+      - package: Sparkle
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.rafabittt.tabview
@@ -61,7 +80,7 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
 
   # Swift Testing checks for the pure logic (placement, layout, ordering, matching, titles,
-  # exclusions, hover timing). It compiles those files on its own; no app host needed.
+  # exclusions, hover timing, star prompt schedule, update notice). It compiles those files on its own; no app host needed.
   TabViewTests:
     type: bundle.unit-test
     platform: macOS

@@ -17,9 +17,9 @@ enum ThumbnailSize: String, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .small: "Small"
-        case .medium: "Medium"
-        case .large: "Large"
+        case .small: String(localized: "Small")
+        case .medium: String(localized: "Medium")
+        case .large: String(localized: "Large")
         }
     }
 }
