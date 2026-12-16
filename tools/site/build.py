@@ -125,6 +125,12 @@ PT = dict(
 
 e = html.escape
 
+# Pictures on the page (design). All drawn by `TabView --render-samples` with made-up windows.
+ART = {
+    "en": dict(welcome_alt="TabView's welcome window, explaining the Accessibility and Screen Recording permissions, both shown as allowed"),
+    "pt-BR": dict(welcome_alt="Janela de boas-vindas do TabView, explicando as permissões de Acessibilidade e Gravação de Tela, as duas marcadas como permitidas"),
+}
+
 
 def asset_v(name):
     with open(os.path.join(OUT, "assets", name), "rb") as f:
@@ -133,6 +139,9 @@ def asset_v(name):
 
 def page(t):
     R = "../" if t["path"] else ""
+    L = t["lang"]
+    art = ART[L]
+    og = f"assets/og-{L}.jpg"
     canonical = SITE + t["path"]
     size = size_text(t["lang"])
     meta = t["meta"].format(v=e(VERSION), size=f' · <span data-size>{size}</span>' if size else ' <span data-size hidden></span>')
@@ -158,6 +167,9 @@ def page(t):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{canonical}">
@@ -169,13 +181,15 @@ def page(t):
 <meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}{t['shot']}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(t['shot_alt'])}">
 <meta property="og:locale" content="{t['og_locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(t['title'])}">
 <meta name="twitter:description" content="{e(t['desc'])}">
-<meta name="twitter:image" content="{SITE}{t['shot']}">
+<meta name="twitter:image" content="{SITE}{og}">
 <meta name="twitter:image:alt" content="{e(t['shot_alt'])}">
 <link rel="icon" type="image/png" href="{R}assets/favicon.png">
 <link rel="apple-touch-icon" href="{R}assets/icon-180.png">
@@ -196,22 +210,32 @@ def page(t):
     <p class="lead">{e(t['lead'])}</p>
     <p class="ctas"><a class="btn primary" href="{DOWNLOAD}" data-dl>{e(t['cta'])}</a> <a class="btn" href="{REPO}">{e(t['cta2'])}</a></p>
     <p class="meta">{meta}</p>
-    <figure class="shot"><img src="{R}{t['shot']}" alt="{e(t['shot_alt'])}" width="2240" height="788"></figure>
+    <figure class="shot"><picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{R}assets/hero-dark-narrow.webp" width="1120" height="788">
+      <source media="(max-width: 600px)" srcset="{R}assets/hero-light-narrow.webp" width="1120" height="788">
+      <source media="(prefers-color-scheme: dark)" srcset="{R}assets/hero-{L}-dark.webp" width="2240" height="788">
+      <img src="{R}assets/hero-{L}-light.webp" alt="{e(t['shot_alt'])}" width="2240" height="788" fetchpriority="high">
+    </picture></figure>
   </section>
 
   <section id="what">
     <h2>{e(t['what_h'])}</h2>
-    <ul class="grid">
+    <ul class="grid features">
 {what}
     </ul>
   </section>
 
   <section id="permissions">
     <h2>{e(t['perm_h'])}</h2>
-    <div class="perms">
+    <div class="perm-layout">
+      <div>
+        <div class="perms">
 {perm}
+        </div>
+        <p class="note">{e(t['perm_note'])}</p>
+      </div>
+      <figure class="welcome"><img src="{R}assets/welcome-{L}.webp" alt="{e(art['welcome_alt'])}" width="1040" height="750" loading="lazy" decoding="async"></figure>
     </div>
-    <p class="note">{e(t['perm_note'])}</p>
   </section>
 
   <section id="install">
@@ -246,44 +270,82 @@ def page(t):
 """
 
 
-CSS = """:root{--bg:#fbfbfd;--fg:#1d1d1f;--muted:#5f6368;--card:#fff;--line:#e3e3e8;--accent:#0a66d8;--accent-fg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#111214;--fg:#f2f2f4;--muted:#a1a1aa;--card:#1b1c1f;--line:#2c2d31;--accent:#3b8cff;--accent-fg:#fff}}
+CSS = """:root{--bg:#fbfbfd;--fg:#16182a;--muted:#585d70;--card:#fff;--line:#e2e4ee;--accent:#3346b0;--accent-2:#2f8f97;--accent-fg:#fff;--glow:rgba(98,198,201,.28);--glow-2:rgba(60,79,174,.18);--ring:#3346b0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--fg:#eef0f7;--muted:#a3a8bb;--card:#181b25;--line:#2a2e3c;--accent:#93a3ff;--accent-2:#6fd2d6;--accent-fg:#0c1030;--glow:rgba(98,198,201,.16);--glow-2:rgba(80,98,214,.22);--ring:#93a3ff}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
-a{color:var(--accent)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:760px;z-index:-1;pointer-events:none;background:radial-gradient(52% 60% at 28% 8%,var(--glow),transparent 70%),radial-gradient(50% 60% at 74% 14%,var(--glow-2),transparent 70%)}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:9}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;padding:16px 24px}
-.brand{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--fg);text-decoration:none}
-.top nav a{margin-left:18px;color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--fg)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;padding:14px 24px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:650;color:var(--fg);text-decoration:none;min-height:44px}
+.brand img{border-radius:7px}
+.top nav{display:flex;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--fg);background:var(--card)}
 main{max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-section.hero{border-top:0;text-align:center;padding-top:40px}
-.icon{display:block;margin:0 auto 12px}
-.eyebrow{color:var(--muted);font-size:15px;margin:0 0 8px}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0 auto 16px;max-width:780px}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:20px;color:var(--muted);max-width:640px;margin:0 auto 24px}
-h2{font-size:30px;letter-spacing:-.01em;margin:0 0 24px}
-h3{font-size:17px;margin:0 0 6px}
-.ctas{margin:0 0 12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:600;margin:4px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.btn:hover{filter:brightness(1.06)}
-.meta{color:var(--muted);font-size:14px}
-.shot{margin:32px 0 0}.shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section.hero{border-top:0;text-align:center;padding:36px 0 64px}
+.icon{display:block;margin:0 auto 18px;filter:drop-shadow(0 12px 24px rgba(40,60,140,.25))}
+.eyebrow{display:inline-block;color:var(--muted);font-size:14px;font-weight:500;margin:0 0 14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+h1{font-size:clamp(36px,6.2vw,62px);line-height:1.05;letter-spacing:-.03em;margin:0 auto 18px;max-width:800px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent);background:linear-gradient(100deg,var(--accent-2),var(--accent) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:620px;margin:0 auto 28px;text-wrap:pretty}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 28px}
+h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}
+#install .ctas{justify-content:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:600;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);box-shadow:0 8px 22px -8px var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.shot{margin:44px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 30px 70px -20px rgba(30,40,100,.35)}
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.grid li,.perm{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid li,.perm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.features{counter-reset:f}
+.features li{position:relative;padding-top:58px}
+.features li::before{counter-increment:f;content:counter(f,decimal-leading-zero);position:absolute;top:20px;left:22px;font:600 13px/26px ui-monospace,"SF Mono",Menlo,monospace;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding:0 8px}
 .grid p,.perm p{margin:0;color:var(--muted)}
-.perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.note{color:var(--muted);font-size:15px;margin-top:16px}
-.steps{padding-left:22px}.steps li{margin:6px 0}
-.faq details{border-bottom:1px solid var(--line);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{color:var(--muted);margin:10px 0 0}
-.open{text-align:center}.open p{color:var(--muted);max-width:620px;margin:0 auto 16px}
+.perm-layout{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){.perm-layout{grid-template-columns:1fr 1fr;gap:44px}}
+.perms{display:grid;gap:16px}
+.welcome{margin:0}
+.welcome img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 50px -24px rgba(30,40,100,.35)}
+.note{color:var(--muted);font-size:15px;margin:16px 0 0}
+.steps{list-style:none;padding:0;margin:0 0 8px;counter-reset:s;display:grid;gap:12px;max-width:640px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#install .note{margin-bottom:22px}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:22px;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);margin:0 0 18px;padding-right:32px}
+.open{text-align:center}
+.open h2{margin-bottom:12px}
+.open p{color:var(--muted);max-width:620px;margin:0 auto 20px}
 footer{max-width:1080px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 footer p{margin:6px 0}
+footer a{color:inherit}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:56px 0}
+  .top{padding:10px 16px}.top nav a{padding:0 10px}
+  main{padding:0 18px}
+  .icon{width:88px;height:88px}
+  .ctas .btn{flex:1 1 100%}
+  #install .ctas .btn{flex:0 1 auto}
+  .shot{margin:32px -6px 0}
+  .shot img{border-radius:16px}
+  .features li{padding:52px 18px 18px}.features li::before{top:16px;left:18px}
+}
 """
 
 JS = """// Reads the latest release from the GitHub API to show its version and size and link
