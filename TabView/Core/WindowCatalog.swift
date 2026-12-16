@@ -13,14 +13,18 @@ struct WindowEntry: Identifiable, WindowOrderable {
     let frame: CGRect
     let stackOrder: Int?
     let discoveryIndex: Int
+    /// On another desktop (Space) or in full screen on its own Space.
+    var isOnOtherSpace = false
 }
 
 /// Lists an app's windows by joining the Accessibility window list (titles, state, actions)
 /// with the CoreGraphics window list (window numbers, stacking order, layer).
 ///
-/// Only windows on the current Space and minimized windows are visible this way; that is
-/// all v0.1 shows. Call it off the main thread: Accessibility requests can block for up to
-/// `AXUIElement.messagingTimeout` per request.
+/// The Accessibility list only has windows on the current Space (and minimized ones), so
+/// windows the window server lists but Accessibility doesn't are looked up one by one with
+/// `OtherSpaceWindows`: those are windows on other desktops or in full screen. Call it off
+/// the main thread: Accessibility requests can block for up to `AXUIElement.messagingTimeout`
+/// per request.
 enum WindowCatalog {
     private static let usableSubroles: Set<String> = [kAXStandardWindowSubrole, kAXDialogSubrole]
     private static let minimumSize = CGSize(width: 60, height: 40)
@@ -28,16 +32,29 @@ enum WindowCatalog {
     static func windows(of pid: pid_t, appName: String) -> [WindowEntry] {
         let app = AXUIElement.application(pid)
         let axWindows = app.elements(kAXWindowsAttribute)
-        guard !axWindows.isEmpty else { return [] }
-
         let listed = listedWindows(of: pid)
+        guard !axWindows.isEmpty || !listed.isEmpty else { return [] }
         let listedByID = Dictionary(listed.map { ($0.facts.id, $0) }, uniquingKeysWith: { first, _ in first })
 
-        struct Candidate { let element: AXUIElement; let facts: AccessibilityWindowFacts; let minimized: Bool }
+        struct Candidate {
+            let element: AXUIElement; let facts: AccessibilityWindowFacts; let minimized: Bool; let otherSpace: Bool
+        }
         var candidates: [Candidate] = []
         let attributes = [kAXRoleAttribute, kAXSubroleAttribute, kAXTitleAttribute, kAXMinimizedAttribute,
                           kAXPositionAttribute, kAXSizeAttribute]
-        for (index, element) in axWindows.enumerated() {
+        var elements = axWindows.map { (element: $0, otherSpace: false) }
+        let seen = Set(axWindows.compactMap { WindowNumberLookup.windowNumber(of: $0) })
+        let elsewhere = OtherSpaceRules.missing(listed: listed.filter { $0.alpha > 0 }.map(\.facts),
+                                                 onScreen: Set(listed.filter(\.onScreen).map(\.facts.id)),
+                                                 seen: seen, minimumSize: minimumSize)
+        if !elsewhere.isEmpty {
+            let found = OtherSpaceSearch.shared.windows(of: pid, wanted: elsewhere)
+            let order = Dictionary(listed.map { ($0.facts.id, $0.order) }, uniquingKeysWith: { first, _ in first })
+            for (_, element) in found.sorted(by: { (order[$0.key] ?? .max) < (order[$1.key] ?? .max) }) {
+                elements.append((element, true))
+            }
+        }
+        for (index, (element, otherSpace)) in elements.enumerated() {
             let values = element.values(attributes)
             guard (values[kAXRoleAttribute] as? String) == kAXWindowRole,
                   let subrole = values[kAXSubroleAttribute] as? String, usableSubroles.contains(subrole),
@@ -48,7 +65,7 @@ enum WindowCatalog {
             let facts = AccessibilityWindowFacts(index: index, title: values[kAXTitleAttribute] as? String ?? "",
                                                  frame: CGRect(origin: origin, size: size),
                                                  knownID: WindowNumberLookup.windowNumber(of: element))
-            candidates.append(Candidate(element: element, facts: facts, minimized: minimized))
+            candidates.append(Candidate(element: element, facts: facts, minimized: minimized, otherSpace: otherSpace))
         }
 
         let numbers = WindowMatcher.match(candidates.map(\.facts), with: listed.map(\.facts))
@@ -63,12 +80,13 @@ enum WindowCatalog {
             entries.append(WindowEntry(id: number.map(Int.init) ?? -(candidate.facts.index + 1),
                                        windowNumber: number, element: candidate.element, title: title,
                                        isMinimized: candidate.minimized, frame: candidate.facts.frame,
-                                       stackOrder: info?.order, discoveryIndex: candidate.facts.index))
+                                       stackOrder: info?.order, discoveryIndex: candidate.facts.index,
+                                       isOnOtherSpace: candidate.otherSpace))
         }
         return WindowOrdering.sorted(entries)
     }
 
-    private struct Listed { let facts: ListedWindowFacts; let alpha: Double; let order: Int }
+    private struct Listed { let facts: ListedWindowFacts; let alpha: Double; let order: Int; let onScreen: Bool }
 
     /// The app's windows from the window server, front to back.
     private static func listedWindows(of pid: pid_t) -> [Listed] {
@@ -84,8 +102,9 @@ enum WindowCatalog {
             let layer = (info[kCGWindowLayer as String] as? NSNumber)?.intValue ?? 0
             let alpha = (info[kCGWindowAlpha as String] as? NSNumber)?.doubleValue ?? 1
             let title = info[kCGWindowName as String] as? String
+            let onScreen = (info[kCGWindowIsOnscreen as String] as? NSNumber)?.boolValue ?? false
             result.append(Listed(facts: ListedWindowFacts(id: number, title: title, frame: bounds, layer: layer),
-                                 alpha: alpha, order: order))
+                                 alpha: alpha, order: order, onScreen: onScreen))
         }
         return result
     }

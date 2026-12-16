@@ -527,6 +527,16 @@
         }
       }
     },
+    "Other Desktop": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outra mesa"
+          }
+        }
+      }
+    },
     "Pause Previews": {
       "localizations": {
         "pt-BR": {

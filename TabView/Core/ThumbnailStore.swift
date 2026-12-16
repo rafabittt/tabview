@@ -5,8 +5,9 @@ import ScreenCaptureKit
 ///
 /// Pictures come from ScreenCaptureKit's one-shot screenshot API, requested at thumbnail size,
 /// never as a video stream. They are kept in memory only (about 50 MB at most) and cleared
-/// when the Space changes or the Mac wakes. Minimized windows can't be captured, so they
-/// show their last picture if there is one.
+/// when the Mac wakes. Minimized windows and windows on other desktops can't be captured, so
+/// they show their last picture if there is one; `rememberVisible` takes those pictures
+/// ahead of time, each time a desktop comes on screen.
 final class ThumbnailStore {
     static let shared = ThumbnailStore()
 
@@ -22,6 +23,7 @@ final class ThumbnailStore {
     }()
 
     private var running: Task<Void, Never>?
+    private var remembering: Task<Void, Never>?
 
     func cached(_ number: CGWindowID) -> CGImage? {
         cache.object(forKey: NSNumber(value: number))?.image
@@ -61,6 +63,29 @@ final class ThumbnailStore {
                         self?.store(image, for: window.number)
                         await deliver(window.number, image)
                     }
+                }
+            }
+        }
+    }
+
+    /// Quietly takes pictures of the normal windows now on screen, so they still have one
+    /// after the user moves to another desktop. A new call cancels the last one.
+    func rememberVisible(box: CGSize, scale: CGFloat) {
+        remembering?.cancel()
+        guard CGPreflightScreenCaptureAccess() else { return }
+        let ownPID = ProcessInfo.processInfo.processIdentifier
+        remembering = Task.detached(priority: .utility) { [weak self] in
+            guard let content = try? await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true) else {
+                return
+            }
+            let windows = content.windows.filter { window in
+                window.windowLayer == 0 && window.isOnScreen && window.frame.width >= 60 && window.frame.height >= 40
+                    && window.owningApplication.map { $0.processID != ownPID } ?? false
+            }
+            for window in windows.prefix(40) {
+                guard !Task.isCancelled else { return }
+                if let image = await Self.shoot(window, frame: window.frame, box: box, scale: scale), !Task.isCancelled {
+                    self?.store(image, for: window.windowID)
                 }
             }
         }

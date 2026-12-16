@@ -215,7 +215,7 @@ final class PreviewController {
 
         if case .cards(let size) = style {
             let shownToken = generation
-            let targets = windows.filter { !$0.isMinimized }.compactMap { window in
+            let targets = windows.filter { !$0.isMinimized && !$0.isOnOtherSpace }.compactMap { window in
                 window.windowNumber.map { (number: $0, frame: window.frame) }
             }
             ThumbnailStore.shared.capture(targets, box: size.box, scale: screen.backingScaleFactor) { [weak self] number, image in
@@ -347,13 +347,33 @@ final class PreviewController {
         return NSEvent(cgEvent: copy) ?? event
     }
 
+    private var rememberWork: DispatchWorkItem?
+
+    /// Waits for the desktop switch animation to end, then takes the pictures.
+    private func scheduleRememberVisible(after delay: TimeInterval = 0.8) {
+        rememberWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, self.permissions.screenRecording, !self.prefs.isPaused else { return }
+            let scale = NSScreen.main?.backingScaleFactor ?? 2
+            ThumbnailStore.shared.rememberVisible(box: self.prefs.thumbnailSize.box, scale: scale)
+        }
+        rememberWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
     private func observeWorkspace() {
+        scheduleRememberVisible(after: 2)
         let center = NSWorkspace.shared.notificationCenter
         let clearAndClose: (Notification) -> Void = { [weak self] _ in
             ThumbnailStore.shared.clear()
             self?.dismiss()
         }
-        tokens.append(center.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main, using: clearAndClose))
+        // A new desktop on screen: close the panel and remember its windows' pictures, so
+        // they still have one when shown from another desktop.
+        tokens.append(center.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.dismiss()
+            self?.scheduleRememberVisible()
+        })
         tokens.append(center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main, using: clearAndClose))
         tokens.append(center.addObserver(forName: NSWorkspace.sessionDidResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
             self?.dismiss()
