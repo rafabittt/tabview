@@ -1,0 +1,76 @@
+name: TabView
+options:
+  bundleIdPrefix: io.github.rafabittt
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: 2V59R8969W
+    # Hardened Runtime for Developer ID; TabView needs no exceptions and no entitlements.
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    # Not sandboxed: the Accessibility API can't reach other apps from inside the sandbox.
+    ENABLE_APP_SANDBOX: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Debug:
+      # Local development with the maintainer's Apple Development certificate. Without it:
+      # TABVIEW_ADHOC=1 tools/build.sh Debug
+      CODE_SIGN_IDENTITY: "Apple Development: Rafael Bittencourt (DYWK3RRP3K)"
+    Release:
+      # Distributed outside the App Store, signed with Developer ID.
+      CODE_SIGN_IDENTITY: "Developer ID Application: Rafael Bittencourt (2V59R8969W)"
+      OTHER_CODE_SIGN_FLAGS: "--timestamp"
+targets:
+  TabView:
+    type: application
+    platform: macOS
+    # "TabView" scheme: build, run, archive, and `xcodebuild test` runs the tests below
+    scheme:
+      testTargets: [TabViewTests]
+    sources:
+      - path: TabView
+    info:
+      path: TabView/Info.plist
+      properties:
+        CFBundleName: TabView
+        CFBundleDisplayName: TabView
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "14.0"
+        LSApplicationCategoryType: public.app-category.utilities
+        # Menu bar only: no Dock icon, no app menu.
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        NSHumanReadableCopyright: "© 2026 Rafael Bittencourt. MIT License."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rafabittt.tabview
+        PRODUCT_NAME: TabView
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+
+  # Swift Testing checks for the pure logic (placement, layout, ordering, matching, titles,
+  # exclusions, hover timing). It compiles those files on its own; no app host needed.
+  TabViewTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: TabView/Logic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rafabittt.tabview.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
