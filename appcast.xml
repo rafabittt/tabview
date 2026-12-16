@@ -6,6 +6,20 @@
     <description>TabView updates</description>
     <language>en</language>
     <item>
+      <title>TabView 0.1.2</title>
+      <pubDate>Wed, 16 Dec 2026 16:45:40 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tabview/releases/tag/v0.1.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<ul>
+<li>Windows on other desktops and in full screen now show their real picture in the Dock preview, even if they were opened before TabView.</li>
+<li>Minimized windows show their picture too, even if they were minimized before TabView started.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tabview/releases/download/v0.1.2/TabView.dmg" length="2674214" type="application/octet-stream" sparkle:edSignature="DaHwBDE8FqAFJut7ZifhbFjsMzRP68DSboiVQv2Vlc3CPtNKxZNTyMX0vIdWWU8sdIFzLToLsDQF6G/ACg8vBQ=="/>
+    </item>
+    <item>
       <title>TabView 0.1.1</title>
       <pubDate>Wed, 16 Dec 2026 16:15:39 GMT</pubDate>
       <sparkle:version>2</sparkle:version>
