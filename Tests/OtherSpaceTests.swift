@@ -45,4 +45,22 @@ struct OtherSpaceTests {
                                             W(isMinimized: false, stackOrder: 2, discoveryIndex: 1)])
         #expect(sorted.map(\.discoveryIndex) == [1, 0])
     }
+
+    @Test("An all-dark picture counts as empty, a drawn one doesn't")
+    func emptyPicture() {
+        let dark = [UInt8](repeating: 0, count: 10_000)
+        var drawn = dark
+        for index in stride(from: 0, to: drawn.count, by: 97) { drawn[index] = 200 }
+        #expect(dark.withUnsafeBufferPointer { OtherSpaceRules.looksEmpty(bytes: $0) })
+        #expect(!drawn.withUnsafeBufferPointer { OtherSpaceRules.looksEmpty(bytes: $0) })
+    }
+
+    @Test("Pictures shrink to the thumbnail box, keep their shape and never grow")
+    func fitting() {
+        let box = CGSize(width: 280, height: 180)
+        let wide = OtherSpaceRules.fittedPixels(width: 1728, height: 1084, box: box, scale: 2)
+        #expect(wide.width == 560 && wide.height == 351)
+        let small = OtherSpaceRules.fittedPixels(width: 200, height: 100, box: box, scale: 2)
+        #expect(small.width == 200 && small.height == 100)
+    }
 }
