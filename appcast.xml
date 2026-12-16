@@ -6,6 +6,20 @@
     <description>TabView updates</description>
     <language>en</language>
     <item>
+      <title>TabView 0.1.1</title>
+      <pubDate>Wed, 16 Dec 2026 16:15:39 GMT</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tabview/releases/tag/v0.1.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<ul>
+<li>Windows on other desktops and in full screen now show up in the Dock preview, marked "Other Desktop".</li>
+<li>Click one to jump straight to its desktop.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tabview/releases/download/v0.1.1/TabView.dmg" length="2666759" type="application/octet-stream" sparkle:edSignature="TJ0UbqyUcuUUhbEURUMCsPpcpJ77uCU5mFjlm/iJfYvRKhhOyA8JZ1RbWApY1lLd72p3qlKzGEB0VO+/HHLrAA=="/>
+    </item>
+    <item>
       <title>TabView 0.1.0</title>
       <pubDate>Wed, 16 Dec 2026 14:39:24 GMT</pubDate>
       <sparkle:version>1</sparkle:version>
