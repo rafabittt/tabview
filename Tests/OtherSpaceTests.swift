@@ -63,4 +63,11 @@ struct OtherSpaceTests {
         let small = OtherSpaceRules.fittedPixels(width: 200, height: 100, box: box, scale: 2)
         #expect(small.width == 200 && small.height == 100)
     }
+
+    @Test("Hidden windows on no desktop are left out; unknown counts are kept")
+    func placedOnly() {
+        #expect(OtherSpaceRules.isPlaced(spaceCount: 1))
+        #expect(!OtherSpaceRules.isPlaced(spaceCount: 0))
+        #expect(OtherSpaceRules.isPlaced(spaceCount: nil))
+    }
 }

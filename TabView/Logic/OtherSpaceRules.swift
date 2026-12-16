@@ -13,6 +13,13 @@ enum OtherSpaceRules {
         }.map(\.id))
     }
 
+    /// Whether an off-screen window sits on some desktop. Apps keep hidden windows that belong
+    /// to no desktop (helpers for calls, drag images and the like); those aren't shown. When
+    /// the desktop count is unknown (`nil`), the window is kept.
+    static func isPlaced(spaceCount: Int?) -> Bool {
+        spaceCount.map { $0 > 0 } ?? true
+    }
+
     /// The remote token for one element of one process: process id, a zero, the "coco"
     /// marker, then the element number, all little-endian.
     static func token(pid: Int32, elementID: UInt64) -> Data {

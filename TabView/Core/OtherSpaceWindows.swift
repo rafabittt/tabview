@@ -84,3 +84,30 @@ final class OtherSpaceSearch {
         return result
     }
 }
+
+/// How many desktops (Spaces) a window is on, through the optional private function
+/// `SLSCopySpacesForWindows` (older name `CGSCopySpacesForWindows`), looked up at run time.
+/// A window on another desktop or in full screen is on one; a hidden helper window is on none.
+enum WindowSpaces {
+    private typealias Connection = @convention(c) () -> Int32
+    private typealias CopySpaces = @convention(c) (Int32, Int32, CFArray) -> Unmanaged<CFArray>?
+
+    private static let functions: (connection: Connection, copy: CopySpaces)? = {
+        let everywhere = UnsafeMutableRawPointer(bitPattern: -2)
+        let connection = dlsym(everywhere, "SLSMainConnectionID") ?? dlsym(everywhere, "CGSMainConnectionID")
+        let copy = dlsym(everywhere, "SLSCopySpacesForWindows") ?? dlsym(everywhere, "CGSCopySpacesForWindows")
+        guard let connection, let copy else { return nil }
+        return (unsafeBitCast(connection, to: Connection.self), unsafeBitCast(copy, to: CopySpaces.self))
+    }()
+
+    /// All kinds of desktops: current, other and full screen.
+    private static let allSpaces: Int32 = 0x7
+
+    /// Number of desktops `number` is on, or nil when the function is missing.
+    static func count(for number: CGWindowID) -> Int? {
+        guard let functions else { return nil }
+        let list = [NSNumber(value: number)] as CFArray
+        guard let spaces = functions.copy(functions.connection(), allSpaces, list)?.takeRetainedValue() else { return 0 }
+        return CFArrayGetCount(spaces)
+    }
+}
