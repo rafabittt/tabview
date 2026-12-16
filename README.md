@@ -109,8 +109,6 @@ Made by [Rafael Bittencourt](https://github.com/rafabittt) (TabView · by [rafab
 
 Updates by [Sparkle](https://sparkle-project.org) (MIT License).
 
-Inspired by the idea of Dock window previews in apps like DockDoor and HyperDock; no code from them is used.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).

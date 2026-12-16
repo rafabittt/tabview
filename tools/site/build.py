@@ -21,11 +21,15 @@ SITE = "https://rafabittt.github.io/tabview/"
 REPO = "https://github.com/rafabittt/tabview"
 DEV = "https://github.com/rafabittt"
 DOWNLOAD = REPO + "/releases/latest/download/TabView.dmg"
+LASTMOD = "2026-12-16"  # update when the page text changes
+ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
+        f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE}pt/"/>'
+        f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>')
 
 project = open(os.path.join(ROOT, "project.yml")).read()
 VERSION = re.search(r'MARKETING_VERSION:\s*"([^"]+)"', project).group(1)
 _dmg = os.path.join(ROOT, "dist", VERSION, "TabView.dmg")
-SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else None
+SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else 2.6  # fallback: TabView.dmg of the latest release
 
 
 def size_text(lang):
@@ -37,8 +41,8 @@ def size_text(lang):
 
 EN = dict(
     lang="en", path="", other="pt/", other_label="Português", other_hreflang="pt-BR", og_locale="en_US",
-    title="TabView — free window previews for the macOS Dock",
-    desc="Hover an app icon in the Dock to see all of its windows, then click the one you want. Free and open source (MIT), signed and notarized, for macOS 14 or later.",
+    title="TabView: free Dock window previews for Mac",
+    desc="Free, open-source Mac app: hover an app in the Dock to see a preview of each of its windows, then click one to jump to it. For macOS 14 or later.",
     shot="assets/preview-en.png",
     shot_alt="TabView's panel above the Dock, showing four windows of a notes app, one of them minimized",
     eyebrow="Free and open source · macOS 14 or later",
@@ -61,11 +65,13 @@ EN = dict(
     install=["Download TabView.dmg and open it.", "Drag TabView to the Applications folder.", "Open TabView and allow the permissions it asks for."],
     install_note="TabView is signed with a Developer ID and notarized, so macOS opens it normally.",
     faq_h="Questions",
-    faq=[("Is it really free?", "Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License."),
+    faq=[("How do I see window previews in the Mac Dock?", "Install TabView and allow the Accessibility permission. Then rest the pointer on an app's icon in the Dock: a panel with a preview of each of its windows appears, and a click brings that window to the front."),
+         ("Is it really free?", "Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License."),
          ("Does it send anything anywhere?", "No. TabView collects nothing. It only goes online once a day to check for a new version, and you can turn that off in Settings."),
          ("Does it show windows from other Spaces?", "No. It shows the windows on the current Space, plus minimized windows."),
          ("Does it work with the Dock on the left or right, or on another display?", "Yes. The panel opens next to the Dock wherever it is, on whichever display shows it."),
          ("How do updates work?", "TabView checks for updates once a day and tells you in its menu-bar menu when there is a new version. You can also choose Check for Updates… at any time. Updates are the same signed and notarized releases published on GitHub."),
+         ("Which Macs does it run on?", "macOS 14 Sonoma or later, on Apple silicon and Intel Macs."),
          ("How do I remove it?", "Choose Quit TabView from its menu-bar icon, then move TabView from Applications to the Trash.")],
     open_h="Free and open source (MIT)",
     open_p="Read the code, report a problem or suggest an idea on GitHub. If TabView helps you, a star on GitHub helps more people find it.",
@@ -77,8 +83,8 @@ EN = dict(
 
 PT = dict(
     lang="pt-BR", path="pt/", other="", other_label="English", other_hreflang="en", og_locale="pt_BR",
-    title="TabView — prévias de janelas grátis para o Dock do macOS",
-    desc="Passe o mouse sobre um app no Dock para ver todas as janelas dele e clique na que você quer. Grátis e open source (MIT), assinado e notarizado, para macOS 14 ou superior.",
+    title="TabView: prévias de janelas no Dock do Mac, grátis",
+    desc="App grátis e open source para Mac: passe o mouse sobre um app no Dock, veja uma prévia de cada janela dele e clique para ir direto a ela. macOS 14 ou superior.",
     shot="assets/preview-pt-BR.png",
     shot_alt="Painel do TabView acima do Dock, mostrando quatro janelas de um app de notas, uma delas minimizada",
     eyebrow="Grátis e open source · macOS 14 ou superior",
@@ -101,11 +107,13 @@ PT = dict(
     install=["Baixe o TabView.dmg e abra.", "Arraste o TabView para a pasta Aplicativos.", "Abra o TabView e dê as permissões que ele pede."],
     install_note="O TabView é assinado com Developer ID e notarizado, então o macOS abre normalmente.",
     faq_h="Perguntas",
-    faq=[("É grátis mesmo?", "Sim. Sem período de teste, sem assinatura, sem conta. O código está no GitHub com licença MIT."),
+    faq=[("Como vejo prévias das janelas no Dock do Mac?", "Instale o TabView e dê a permissão de Acessibilidade. Depois deixe o ponteiro sobre o ícone de um app no Dock: aparece um painel com uma prévia de cada janela dele, e um clique traz essa janela para a frente."),
+         ("É grátis mesmo?", "Sim. Sem período de teste, sem assinatura, sem conta. O código está no GitHub com licença MIT."),
          ("Ele envia alguma coisa para algum lugar?", "Não. O TabView não coleta nada. Ele só usa a internet uma vez por dia para ver se há versão nova, e você pode desligar isso nos Ajustes."),
          ("Mostra janelas de outros Spaces?", "Não. Mostra as janelas do Space atual e as janelas minimizadas."),
          ("Funciona com o Dock à esquerda, à direita ou em outra tela?", "Sim. O painel abre ao lado do Dock, onde ele estiver, na tela em que ele aparece."),
          ("Como funcionam as atualizações?", "O TabView procura atualizações uma vez por dia e avisa no menu da barra de menus quando há versão nova. Você também pode escolher Procurar Atualizações… quando quiser. As atualizações são as mesmas versões assinadas e notarizadas publicadas no GitHub."),
+         ("Em quais Macs funciona?", "macOS 14 Sonoma ou superior, em Macs com Apple silicon e Intel."),
          ("Como eu removo?", "Escolha Encerrar o TabView no ícone da barra de menus e mova o TabView de Aplicativos para o Lixo.")],
     open_h="Grátis e open source (MIT)",
     open_p="Leia o código, relate um problema ou sugira uma ideia no GitHub. Se o TabView ajuda você, uma star no GitHub ajuda mais gente a encontrá-lo.",
@@ -128,15 +136,18 @@ def page(t):
     canonical = SITE + t["path"]
     size = size_text(t["lang"])
     meta = t["meta"].format(v=e(VERSION), size=f' · <span data-size>{size}</span>' if size else ' <span data-size hidden></span>')
-    ld = json.dumps({
-        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TabView",
+    app = {
+        "@type": "SoftwareApplication", "name": "TabView",
         "softwareVersion": VERSION, "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication",
         "isAccessibleForFree": True, "license": "https://opensource.org/licenses/MIT",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "description": t["desc"], "url": canonical, "downloadUrl": DOWNLOAD, "inLanguage": t["lang"],
         "image": SITE + "assets/icon-512.png", "screenshot": SITE + t["shot"], "codeRepository": REPO,
-        "author": {"@type": "Person", "name": "Rafael Bittencourt", "url": DEV},
-    }, ensure_ascii=False)
+        "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": DEV},
+    }
+    faq_ld = {"@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [app, faq_ld]}, ensure_ascii=False)
     what = "\n".join(f'      <li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t["what"])
     perm = "\n".join(f'      <div class="perm"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["perm"])
     install = "\n".join(f"      <li>{e(s)}</li>" for s in t["install"])
@@ -154,12 +165,18 @@ def page(t):
 <link rel="alternate" hreflang="pt-BR" href="{SITE}pt/">
 <link rel="alternate" hreflang="x-default" href="{SITE}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TabView">
 <meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}{t['shot']}">
+<meta property="og:image:alt" content="{e(t['shot_alt'])}">
 <meta property="og:locale" content="{t['og_locale']}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t['title'])}">
+<meta name="twitter:description" content="{e(t['desc'])}">
+<meta name="twitter:image" content="{SITE}{t['shot']}">
+<meta name="twitter:image:alt" content="{e(t['shot_alt'])}">
 <link rel="icon" type="image/png" href="{R}assets/favicon.png">
 <link rel="apple-touch-icon" href="{R}assets/icon-180.png">
 <link rel="stylesheet" href="{R}assets/site.css?v={asset_v('site.css')}">
@@ -303,8 +320,9 @@ def main():
     open(os.path.join(OUT, "pt", "index.html"), "w").write(page(PT))
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{SITE}</loc></url>\n  <url><loc>{SITE}pt/</loc></url>\n</urlset>\n")
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{LASTMOD}</lastmod>{ALTS}</url>\n' for p in ("", "pt/"))
+        + "</urlset>\n")
     print(f"✓ docs/ built for TabView {VERSION}" + (f" ({SIZE_MB:.1f} MB)" if SIZE_MB else " (no DMG size yet)"))
 
 
