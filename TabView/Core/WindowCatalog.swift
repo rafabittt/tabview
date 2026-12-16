@@ -47,6 +47,7 @@ enum WindowCatalog {
         let elsewhere = OtherSpaceRules.missing(listed: listed.filter { $0.alpha > 0 }.map(\.facts),
                                                  onScreen: Set(listed.filter(\.onScreen).map(\.facts.id)),
                                                  seen: seen, minimumSize: minimumSize)
+            .filter { OtherSpaceRules.isPlaced(spaceCount: WindowSpaces.count(for: $0)) }
         if !elsewhere.isEmpty {
             let found = OtherSpaceSearch.shared.windows(of: pid, wanted: elsewhere)
             let order = Dictionary(listed.map { ($0.facts.id, $0.order) }, uniquingKeysWith: { first, _ in first })
