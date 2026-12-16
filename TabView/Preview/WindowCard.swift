@@ -26,7 +26,7 @@ struct WindowCard: View {
             }
             .frame(width: box.width, height: box.height)
             .overlay(alignment: .bottomLeading) {
-                if entry.isMinimized { MinimizedBadge().padding(8) }
+                if entry.isMinimized { MinimizedBadge().padding(8) } else if entry.isOnOtherSpace { OtherDesktopBadge().padding(8) }
             }
             .overlay {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
@@ -104,6 +104,8 @@ struct WindowRow: View {
                 WindowControls(entry: entry, model: model)
             } else if entry.isMinimized {
                 MinimizedBadge(compact: true)
+            } else if entry.isOnOtherSpace {
+                OtherDesktopBadge(compact: true)
             }
         }
         .padding(.horizontal, 8)
@@ -146,6 +148,27 @@ struct MinimizedBadge: View {
         .background(.regularMaterial, in: Capsule())
         .overlay(Capsule().strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5))
         .accessibilityLabel("Minimized")
+    }
+}
+
+/// Marks a window on another desktop or in full screen; its picture may be from the last
+/// time it was on screen.
+struct OtherDesktopBadge: View {
+    var compact = false
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(systemName: "rectangle.on.rectangle")
+                .font(.system(size: 8, weight: .bold))
+            if !compact { Text("Other Desktop") }
+        }
+        .font(.system(size: 10, weight: .medium))
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, compact ? 5 : 7)
+        .padding(.vertical, 3)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5))
+        .accessibilityLabel("Other Desktop")
     }
 }
 

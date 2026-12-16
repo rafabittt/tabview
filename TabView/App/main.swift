@@ -10,6 +10,16 @@ if let flag = CommandLine.arguments.firstIndex(of: "--render-samples"), CommandL
     exit(0)
 }
 
+// Developer option: see WindowProbe.
+if CommandLine.arguments.contains("--probe-windows") {
+    app.setActivationPolicy(.accessory)
+    Task {
+        await WindowProbe.run(arguments: CommandLine.arguments)
+        exit(0)
+    }
+    app.run()
+}
+
 let delegate = AppDelegate()
 app.delegate = delegate
 app.run()

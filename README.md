@@ -61,9 +61,9 @@ TabView collects nothing. The only network access is the update check (once a da
 
 ## What it does not do
 
-- It shows windows on the current Space, plus minimized windows. Windows on other Spaces are not shown.
 - It does not replace the app switcher (Command-Tab) and has no widgets.
-- It only uses public macOS APIs, with one optional exception: it looks up a window's number through `_AXUIElementGetWindow` when the system provides it, and falls back to matching windows by position and title when it does not.
+- It only uses public macOS APIs, with two optional exceptions, both looked up at run time: `_AXUIElementGetWindow` finds a window's number (without it, windows are matched by position and title), and `_AXUIElementCreateWithRemoteToken` finds windows on other desktops (Spaces) and in full screen (without it, only windows on the current desktop and minimized windows are shown).
+- Windows on other desktops show their picture from the last time they were on screen, marked "Other Desktop": macOS doesn't let apps take a fresh one. Clicking one takes you to its desktop.
 
 ## Requirements
 

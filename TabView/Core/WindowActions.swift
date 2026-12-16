@@ -14,6 +14,15 @@ enum WindowActions {
             if window.isMinimized {
                 window.element.set(kAXMinimizedAttribute, kCFBooleanFalse)
             }
+            if window.isOnOtherSpace {
+                // A window on another desktop or in full screen. Activating the app from code
+                // doesn't change desktops, but clicking its Dock icon does, to the desktop of
+                // the app's main window. So: make this window the main one, then press the icon.
+                raise(window.element)
+                if !pressDockIcon(of: app) { app.activate(options: []) }
+                queue.asyncAfter(deadline: .now() + 0.45) { raise(window.element) }
+                return
+            }
             let appElement = AXUIElement.application(app.processIdentifier)
             appElement.set(kAXFrontmostAttribute, kCFBooleanTrue)
             app.activate(options: [])
@@ -22,6 +31,23 @@ enum WindowActions {
             // on top while they come forward; raising once more settles it.
             queue.asyncAfter(deadline: .now() + 0.12) { raise(window.element) }
         }
+    }
+
+    /// Presses the app's icon in the Dock, as a click would. Returns false when it isn't found.
+    private static func pressDockIcon(of app: NSRunningApplication) -> Bool {
+        guard let target = app.bundleURL?.standardizedFileURL,
+              let dock = NSRunningApplication.runningApplications(withBundleIdentifier: DockWatcher.dockBundleID).first else {
+            return false
+        }
+        let dockElement = AXUIElement.application(dock.processIdentifier)
+        for list in dockElement.elements(kAXChildrenAttribute) where list.string(kAXRoleAttribute) == kAXListRole {
+            for item in list.elements(kAXChildrenAttribute) {
+                if item.url(kAXURLAttribute)?.standardizedFileURL == target {
+                    return item.perform(kAXPressAction)
+                }
+            }
+        }
+        return false
     }
 
     /// Presses the window's close button. Returns at once; the outcome shows up in the next listing.
