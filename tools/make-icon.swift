@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Draws TabView's app icon (stacked window cards rising from a Dock bar) and writes the
+// Draws TabView's app icon (glass windows fanned out above a Dock bar) and writes the
 // macOS AppIcon.appiconset. Everything is drawn here with CoreGraphics; no outside art.
 // Usage: swift tools/make-icon.swift TabView/Assets.xcassets/AppIcon.appiconset
 import AppKit
@@ -26,96 +26,96 @@ func drawIcon() -> CGImage {
     let tilePath = rounded(tile, 186)
 
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0x000000, 0.28))
+    ctx.setShadow(offset: CGSize(width: 0, height: -14), blur: 30, color: color(0x000000, 0.28))
     ctx.addPath(tilePath)
-    ctx.setFillColor(color(0x3A5BA8))
+    ctx.setFillColor(color(0x4C7FD0))
     ctx.fillPath()
     ctx.restoreGState()
 
-    // Background: calm dusk gradient, teal at the top to deep indigo at the bottom.
+    // From here on the artwork is laid out on an 82-unit grid over the tile, top-left origin
+    // (y grows downward), so the shapes read like the design sketch. Shadow offsets stay in pixels.
+    let unit = tile.width / 82
     ctx.saveGState()
-    ctx.addPath(tilePath)
+    ctx.translateBy(x: tile.minX, y: tile.maxY)
+    ctx.scaleBy(x: unit, y: -unit)
+    func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect { CGRect(x: x - 9, y: y - 9, width: w, height: h) }
+    func pill(_ rect: CGRect, _ radius: CGFloat) -> CGPath { rounded(rect, radius) }
+
+    // Background: diagonal teal → blue → indigo gradient, with a soft light in the top-left corner.
+    ctx.saveGState()
+    ctx.addPath(pill(r(9, 9, 82, 82), 186 / unit))
     ctx.clip()
-    let background = CGGradient(colorsSpace: srgb, colors: [color(0x5FC3C9), color(0x4C7FD0), color(0x3B3F9A)] as CFArray,
-                                locations: [0, 0.55, 1])!
-    ctx.drawLinearGradient(background, start: CGPoint(x: 512, y: tile.maxY), end: CGPoint(x: 512, y: tile.minY), options: [])
-    // A faint glow behind the cards.
-    let glow = CGGradient(colorsSpace: srgb, colors: [color(0xFFFFFF, 0.28), color(0xFFFFFF, 0)] as CFArray, locations: [0, 1])!
-    ctx.drawRadialGradient(glow, startCenter: CGPoint(x: 512, y: 600), startRadius: 0,
-                           endCenter: CGPoint(x: 512, y: 600), endRadius: 430, options: [])
-
-    // Dock bar near the bottom.
-    let dock = CGRect(x: 192, y: 178, width: 640, height: 118)
-    ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -6), blur: 18, color: color(0x101040, 0.30))
-    ctx.addPath(rounded(dock, 44))
-    ctx.setFillColor(color(0xFFFFFF, 0.30))
-    ctx.fillPath()
+    let background = CGGradient(colorsSpace: srgb, colors: [color(0x62CBD0), color(0x4C7FD0), color(0x3B3F9A)] as CFArray,
+                                locations: [0, 0.5, 1])!
+    ctx.drawLinearGradient(background, start: CGPoint(x: 0, y: 0), end: CGPoint(x: 82, y: 82), options: [])
+    let light = CGGradient(colorsSpace: srgb, colors: [color(0xFFFFFF, 0.35), color(0xFFFFFF, 0)] as CFArray, locations: [0, 1])!
+    ctx.drawRadialGradient(light, startCenter: CGPoint(x: 82 * 0.3, y: 82 * 0.18), startRadius: 0,
+                           endCenter: CGPoint(x: 82 * 0.3, y: 82 * 0.18), endRadius: 82 * 0.75, options: [])
     ctx.restoreGState()
-    ctx.addPath(rounded(dock.insetBy(dx: 1.5, dy: 1.5), 43))
-    ctx.setStrokeColor(color(0xFFFFFF, 0.45))
-    ctx.setLineWidth(3)
-    ctx.strokePath()
 
-    // Three app tiles in the Dock; the middle one is the hovered app.
-    let tileSize: CGFloat = 78
-    let tileColors: [(UInt32, UInt32)] = [(0xFFD36E, 0xF29E4C), (0xFFFFFF, 0xDCE7FF), (0x8EE3B5, 0x3FB98A)]
-    for (i, colors) in tileColors.enumerated() {
-        let x = dock.midX + CGFloat(i - 1) * 132 - tileSize / 2
-        let rect = CGRect(x: x, y: dock.midY - tileSize / 2 + 10, width: tileSize, height: tileSize)
+    let windowShadow = color(0x0A0A40, 0.30)
+    func trafficLights(x: CGFloat, y: CGFloat) {
+        for (i, hex) in [UInt32(0xFF6159), 0xFFBD2E, 0x28C840].enumerated() {
+            ctx.setFillColor(color(hex))
+            ctx.fillEllipse(in: CGRect(x: x + CGFloat(i) * 3.2 - 1.05, y: y - 1.05, width: 2.1, height: 2.1))
+        }
+    }
+    func glassWindow(_ rect: CGRect, radius: CGFloat, fill: CGFloat) {
         ctx.saveGState()
-        ctx.addPath(rounded(rect, 20))
+        ctx.setShadow(offset: CGSize(width: 0, height: -15), blur: 30, color: windowShadow)
+        ctx.addPath(pill(rect, radius))
+        ctx.setFillColor(color(0xFFFFFF, fill))
+        ctx.fillPath()
+        ctx.restoreGState()
+        ctx.addPath(pill(rect, radius))
+        ctx.setStrokeColor(color(0xFFFFFF, 0.9))
+        ctx.setLineWidth(0.8)
+        ctx.strokePath()
+    }
+
+    // Two glass windows fanned out behind, pivoting around the hovered Dock tile.
+    for angle in [CGFloat(-20), 20] {
+        ctx.saveGState()
+        ctx.translateBy(x: 50 - 9, y: 72 - 9)
+        ctx.rotate(by: angle * .pi / 180)
+        ctx.translateBy(x: -(50 - 9), y: -(72 - 9))
+        glassWindow(r(33, 26, 34, 25), radius: 3.5, fill: 0.45)
+        trafficLights(x: 36.4 - 9, y: 29.4 - 9)
+        ctx.restoreGState()
+    }
+
+    // Front window: traffic lights, a blue title line and two grey text lines.
+    glassWindow(r(31, 24, 38, 28), radius: 3.9, fill: 1)
+    trafficLights(x: 34.4 - 9, y: 27.4 - 9)
+    for (rect, hex) in [(r(35.6, 34.1, 19.8, 3.1), UInt32(0x4C7FD0)), (r(35.6, 40.2, 27.4, 2.0), 0xB9C3D6),
+                        (r(35.6, 45.3, 19.8, 2.0), 0xB9C3D6)] {
+        ctx.addPath(pill(rect, rect.height / 2))
+        ctx.setFillColor(color(hex))
+        ctx.fillPath()
+    }
+
+    // Glass Dock bar with three app tiles; the middle one is the hovered app.
+    let dock = r(19, 70, 62, 14)
+    ctx.addPath(pill(dock, 7))
+    ctx.setFillColor(color(0xFFFFFF, 0.28))
+    ctx.fillPath()
+    ctx.addPath(pill(dock, 7))
+    ctx.setStrokeColor(color(0xFFFFFF, 0.55))
+    ctx.setLineWidth(0.8)
+    ctx.strokePath()
+    for (x, colors) in [(CGFloat(27), (UInt32(0xFFB347), UInt32(0xF2853A))), (45, (0xFFFFFF, 0xE7ECF5)), (63, (0x5EDB8F, 0x2FB36A))] {
+        let rect = r(x, 72.5, 10, 9)
+        ctx.saveGState()
+        ctx.addPath(pill(rect, 2.6))
         ctx.clip()
         let g = CGGradient(colorsSpace: srgb, colors: [color(colors.0), color(colors.1)] as CFArray, locations: [0, 1])!
-        ctx.drawLinearGradient(g, start: CGPoint(x: rect.midX, y: rect.maxY), end: CGPoint(x: rect.midX, y: rect.minY), options: [])
+        ctx.drawLinearGradient(g, start: CGPoint(x: rect.midX, y: rect.minY), end: CGPoint(x: rect.midX, y: rect.maxY), options: [])
         ctx.restoreGState()
     }
     // The running-app dot under the hovered tile.
-    ctx.setFillColor(color(0xFFFFFF, 0.9))
-    ctx.fillEllipse(in: CGRect(x: dock.midX - 7, y: dock.minY + 8, width: 14, height: 14))
+    ctx.setFillColor(color(0xFFFFFF))
+    ctx.fillEllipse(in: CGRect(x: 50 - 9 - 1, y: 82.6 - 9 - 1, width: 2, height: 2))
 
-    // Window cards rising from the hovered tile, back to front.
-    let cardSize = CGSize(width: 430, height: 286)
-    let cards: [(dx: CGFloat, dy: CGFloat, fill: UInt32, alpha: CGFloat)] = [
-        (-58, 120, 0xDCE6FF, 0.55), (-24, 66, 0xEEF3FF, 0.80), (16, 12, 0xFFFFFF, 1.0),
-    ]
-    for (index, card) in cards.enumerated() {
-        let rect = CGRect(x: 512 - cardSize.width / 2 + card.dx, y: 360 + card.dy,
-                          width: cardSize.width, height: cardSize.height)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -10), blur: 26, color: color(0x141850, 0.32))
-        ctx.addPath(rounded(rect, 34))
-        ctx.setFillColor(color(card.fill, card.alpha))
-        ctx.fillPath()
-        ctx.restoreGState()
-        guard index == cards.count - 1 else { continue }
-
-        // Front card: a tiny window: title strip, sidebar, lines, and an accent selection ring.
-        ctx.saveGState()
-        ctx.addPath(rounded(rect, 34))
-        ctx.clip()
-        ctx.setFillColor(color(0xEEF2FA))
-        ctx.fill(CGRect(x: rect.minX, y: rect.maxY - 58, width: rect.width, height: 58))
-        for (i, hex) in [UInt32(0xC9D1E3), 0xC9D1E3, 0xC9D1E3].enumerated() {
-            ctx.setFillColor(color(hex))
-            ctx.fillEllipse(in: CGRect(x: rect.minX + 30 + CGFloat(i) * 30, y: rect.maxY - 38, width: 18, height: 18))
-        }
-        ctx.setFillColor(color(0xF3F6FC))
-        ctx.fill(CGRect(x: rect.minX, y: rect.minY, width: 112, height: rect.height - 58))
-        ctx.setFillColor(color(0x4C7FD0, 0.9))
-        ctx.addPath(rounded(CGRect(x: rect.minX + 140, y: rect.maxY - 108, width: 190, height: 26), 13))
-        ctx.fillPath()
-        for (row, width) in [CGFloat(240), 200, 250, 170].enumerated() {
-            ctx.setFillColor(color(0xD5DCEA))
-            ctx.addPath(rounded(CGRect(x: rect.minX + 140, y: rect.maxY - 150 - CGFloat(row) * 30, width: width, height: 14), 7))
-            ctx.fillPath()
-        }
-        ctx.restoreGState()
-        ctx.addPath(rounded(rect.insetBy(dx: -9, dy: -9), 42))
-        ctx.setStrokeColor(color(0xFFFFFF, 0.85))
-        ctx.setLineWidth(7)
-        ctx.strokePath()
-    }
     ctx.restoreGState()
     return ctx.makeImage()!
 }
