@@ -15,8 +15,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: "0.1.3"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "0.1.4"
+    CURRENT_PROJECT_VERSION: "5"
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: 2V59R8969W
     # Hardened Runtime for Developer ID; TabView needs no exceptions and no entitlements.
