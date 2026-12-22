@@ -3,9 +3,9 @@ import Darwin
 
 /// Maps an Accessibility window to its CoreGraphics window number.
 ///
-/// This is the only private symbol TabView touches, and it is optional: `_AXUIElementGetWindow`
-/// is looked up at run time. When it is missing, `windowNumber(of:)` returns `nil` and
-/// `WindowMatcher` pairs windows by frame and title instead.
+/// Uses the optional private function `_AXUIElementGetWindow`, looked up at run time. When it is
+/// missing, `windowNumber(of:)` returns `nil` and `WindowMatcher` pairs windows by frame and title
+/// instead.
 enum WindowNumberLookup {
     private typealias Lookup = @convention(c) (AXUIElement, UnsafeMutablePointer<CGWindowID>) -> AXError
 

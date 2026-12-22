@@ -115,7 +115,7 @@ private struct StatusPill: View {
     var body: some View {
         Text(granted ? "Allowed" : "Not yet")
             .font(.caption.weight(.medium))
-            .foregroundStyle(granted ? Color.green : Color.secondary)
+            .foregroundStyle(Color.secondary)
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(Capsule().fill(granted ? Color.green.opacity(0.14) : Color.primary.opacity(0.07)))
