@@ -6,6 +6,21 @@
     <description>TabView updates</description>
     <language>en</language>
     <item>
+      <title>TabView 0.1.5</title>
+      <pubDate>Tue, 22 Dec 2026 22:45:14 GMT</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.1.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tabview/releases/tag/v0.1.5</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h2>TabView 0.1.5</h2>
+<ul>
+<li><b>Easier to read.</b> The "Allowed" label in the welcome window no longer fades into its background.</li>
+<li><b>Fewer star requests.</b> After "Not Now", the GitHub star question waits 30 days and shows up three times at most.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tabview/releases/download/v0.1.5/TabView.dmg" length="2829210" type="application/octet-stream" sparkle:edSignature="FJFaTk0+zV0kN3oZUWBvLADOyRO7UIM1Zkg54jIdadp7y1QBmCMUurjexEHUp64r7Nhl2IBOqSf8I/INumzhDg=="/>
+    </item>
+    <item>
       <title>TabView 0.1.4</title>
       <pubDate>Thu, 17 Dec 2026 15:07:50 GMT</pubDate>
       <sparkle:version>5</sparkle:version>
