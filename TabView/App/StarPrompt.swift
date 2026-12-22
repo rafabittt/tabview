@@ -1,6 +1,6 @@
 import AppKit
 
-/// Asks, at most once a day, for a star on GitHub. TabView can't see whether
+/// Asks for a star on GitHub, at most three times in all and 30 days apart. TabView can't see whether
 /// someone starred the repository (that would need their GitHub sign-in), so it
 /// stops asking once they press "Star on GitHub" or "I Already Did".
 /// The first day of use is left alone. The rules live in `StarPromptSchedule`.
@@ -12,6 +12,7 @@ enum StarPrompt {
 
     private static let firstSeenKey = "starPrompt.firstSeen"
     private static let lastShownKey = "starPrompt.lastShown"
+    private static let timesShownKey = "starPrompt.timesShown"
     private static let doneKey = "starPrompt.done"
     /// `--star-prompt` on the command line: shows it the next time the menu closes, ignoring the rules.
     private static let forced = CommandLine.arguments.contains("--star-prompt")
@@ -20,15 +21,19 @@ enum StarPrompt {
     private static var schedule: StarPromptSchedule {
         get {
             let defaults = UserDefaults.standard
-            return StarPromptSchedule(firstSeen: defaults.object(forKey: firstSeenKey) as? Date,
-                                      lastShown: defaults.object(forKey: lastShownKey) as? Date,
-                                      done: defaults.bool(forKey: doneKey))
+            let firstSeen = defaults.object(forKey: firstSeenKey) as? Date
+            let lastShown = defaults.object(forKey: lastShownKey) as? Date
+            return StarPromptSchedule(firstSeen: firstSeen, lastShown: lastShown,
+                                      done: defaults.bool(forKey: doneKey),
+                                      timesShown: StarPromptSchedule.timesShown(saved: defaults.object(forKey: timesShownKey) as? Int,
+                                                                                firstSeen: firstSeen, lastShown: lastShown))
         }
         set {
             let defaults = UserDefaults.standard
             defaults.set(newValue.firstSeen, forKey: firstSeenKey)
             defaults.set(newValue.lastShown, forKey: lastShownKey)
             defaults.set(newValue.done, forKey: doneKey)
+            defaults.set(newValue.timesShown, forKey: timesShownKey)
         }
     }
 
