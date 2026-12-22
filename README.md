@@ -1,6 +1,6 @@
 # TabView
 
-Window previews for the macOS Dock. [Português](README.pt-BR.md) · [Website](https://rafabittt.github.io/tabview/)
+Free, open-source window previews for the macOS Dock. [Português](README.pt-BR.md) · [Website](https://rafabittt.github.io/tabview/)
 
 Point at an app's icon in the Dock and a small panel shows a picture of each of that app's windows. Click a picture and that exact window comes to the front. That is all TabView does.
 
@@ -108,6 +108,10 @@ The app is in English and Brazilian Portuguese (`TabView/Localizable.xcstrings`)
 Made by [Rafael Bittencourt](https://github.com/rafabittt) (TabView · by [rafabittt](https://github.com/rafabittt)).
 
 Updates by [Sparkle](https://sparkle-project.org) (MIT License).
+
+## More free apps
+
+Other free, open-source Mac apps by the same author: [rafabittt.github.io](https://rafabittt.github.io/).
 
 ## License
 
