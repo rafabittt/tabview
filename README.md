@@ -1,6 +1,6 @@
-# TabView
+# TabView: window previews for the Mac Dock
 
-Free, open-source window previews for the macOS Dock. [Português](README.pt-BR.md) · [Website](https://rafabitt.com.br/tabview/)
+Free, open-source Mac app that shows a preview of each window when you hover an app in the Dock. [Português](README.pt-BR.md) · [Website](https://rafabitt.com.br/tabview/)
 
 Point at an app's icon in the Dock and a small panel shows a picture of each of that app's windows. Click a picture and that exact window comes to the front. That is all TabView does.
 
@@ -58,6 +58,10 @@ To allow them:
 3. If macOS asks you to quit and reopen TabView, do it (the welcome window has a Reopen TabView link).
 
 TabView collects nothing. The only network access is the update check (once a day, can be turned off), which downloads the feed at `https://raw.githubusercontent.com/rafabittt/tabview/main/appcast.xml`.
+
+## Without installing anything
+
+macOS can also show all windows of one app: [Control-click the app in the Dock and choose Show All Windows](https://support.apple.com/guide/mac-help/mchlb7beb9af/mac), or press Control-Down Arrow for the app you are using. The windows spread out across the screen. TabView shows them in a small panel next to the Dock icon when you hover it, much like the taskbar previews in Windows.
 
 ## What it does not do
 
