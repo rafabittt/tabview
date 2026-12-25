@@ -30,7 +30,7 @@ ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
 project = open(os.path.join(ROOT, "project.yml")).read()
 VERSION = re.search(r'MARKETING_VERSION:\s*"([^"]+)"', project).group(1)
 _dmg = os.path.join(ROOT, "dist", VERSION, "TabView.dmg")
-SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else 2.5  # fallback: TabView.dmg of the latest release
+SIZE_MB = os.path.getsize(_dmg) / 1e6 if os.path.exists(_dmg) else 2.8  # fallback: TabView.dmg of the latest release
 
 
 def size_text(lang):
