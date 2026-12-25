@@ -1,6 +1,6 @@
 # TabView
 
-Prévias de janelas para o Dock do macOS, grátis e open source. [English](README.md) · [Site](https://rafabittt.github.io/tabview/pt/)
+Prévias de janelas para o Dock do macOS, grátis e open source. [English](README.md) · [Site](https://rafabitt.com.br/tabview/pt/)
 
 Aponte para o ícone de um app no Dock e um pequeno painel mostra uma imagem de cada janela desse app. Clique numa imagem e exatamente essa janela vem para a frente. É só isso que o TabView faz.
 
@@ -101,7 +101,7 @@ Atualizações pelo [Sparkle](https://sparkle-project.org) (licença MIT).
 
 ## Mais apps grátis
 
-Outros apps de Mac grátis e open source do mesmo autor: [rafabittt.github.io](https://rafabittt.github.io/).
+Outros apps de Mac grátis e open source do mesmo autor: [rafabitt.com.br](https://rafabitt.com.br/).
 
 ## Licença
 
