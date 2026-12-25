@@ -1,6 +1,6 @@
-# TabView
+# TabView: prévia das janelas no Dock do Mac
 
-Prévias de janelas para o Dock do macOS, grátis e open source. [English](README.md) · [Site](https://rafabitt.com.br/tabview/pt/)
+App grátis e open source para Mac que mostra uma prévia de cada janela quando você passa o mouse sobre um app no Dock. [English](README.md) · [Site](https://rafabitt.com.br/tabview/pt/)
 
 Aponte para o ícone de um app no Dock e um pequeno painel mostra uma imagem de cada janela desse app. Clique numa imagem e exatamente essa janela vem para a frente. É só isso que o TabView faz.
 
@@ -58,6 +58,10 @@ Para permitir:
 3. Se o macOS pedir para fechar e abrir o TabView de novo, faça isso (a janela de boas-vindas tem o link Reabrir o TabView).
 
 O TabView não coleta nada. O único acesso à internet é a busca de atualizações (uma vez por dia, pode ser desligada), que baixa o arquivo `https://raw.githubusercontent.com/rafabittt/tabview/main/appcast.xml`.
+
+## Sem instalar nada
+
+O macOS também mostra todas as janelas abertas de um app: [mantenha a tecla Control pressionada, clique no ícone do app no Dock e escolha Mostrar Todas as Janelas](https://support.apple.com/pt-br/guide/mac-help/mchlb7beb9af/26/mac/26), ou pressione Control e a seta para baixo para o app que você está usando. As janelas se espalham pela tela. O TabView mostra as janelas num pequeno painel ao lado do ícone do Dock quando você passa o mouse, parecido com as miniaturas da barra de tarefas do Windows.
 
 ## O que ele não faz
 

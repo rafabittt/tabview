@@ -49,6 +49,10 @@ h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
 .steps li{counter-increment:s;display:flex;gap:14px;align-items:center}
 .steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 #install .note{margin-bottom:22px}
+.facts{max-width:820px;margin:0}
+.facts div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--muted)}
 .faq{max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;min-height:44px}
@@ -72,5 +76,6 @@ footer a{display:inline-block;padding:4px 0;color:inherit}
   #install .ctas .btn{flex:0 1 auto}
   .shot{margin:32px -6px 0}
   .shot img{border-radius:16px}
+  .facts div{grid-template-columns:1fr;gap:2px}
   .features li{padding:52px 18px 18px}.features li::before{top:16px;left:18px}
 }

@@ -42,16 +42,16 @@ def size_text(lang):
 
 EN = dict(
     lang="en", path="", other="pt/", other_label="Português", other_hreflang="pt-BR", og_locale="en_US",
-    title="TabView: free Dock window previews for Mac",
-    desc="Free, open-source Mac app: hover an app in the Dock to see a preview of each of its windows, then click one to jump to it. For macOS 14 or later.",
+    title="Mac Dock window previews, free and open source | TabView",
+    desc="Window previews for the Mac Dock: hover an app, see each of its windows and click the one you want. Free, open source, no account. macOS 14 or later.",
     shot="assets/preview-en.png",
     shot_alt="TabView's panel above the Dock, showing four windows of a notes app, one of them minimized",
     eyebrow="Free and open source · macOS 14 or later",
-    h1="See every window <em>before</em> you click.",
-    lead="Point at an app in the Dock and TabView shows a small picture of each of its windows. Click one and that exact window comes to the front.",
+    h1="See every window in the Mac Dock <em>before</em> you click.",
+    lead="TabView is a free Mac app that adds window previews to the Dock. Point at an app to see a small picture of each of its windows, then click one to bring it to the front.",
     cta="Download for Mac", cta2="View on GitHub",
     meta="Version <span data-version>{v}</span>{size} · Apple silicon and Intel · Signed and notarized",
-    what_h="What it does",
+    what_h="What TabView adds to the Dock",
     what=[("Hover to see", "Rest the pointer on a Dock icon and a panel with that app's windows appears above it."),
           ("Click to switch", "Click a picture and that window comes to the front. Minimized windows are restored."),
           ("Tidy up from the panel", "Hover a picture to minimize or close the window. Middle-click closes it too."),
@@ -62,14 +62,25 @@ EN = dict(
     perm=[("Accessibility (required)", "To notice which Dock icon you are pointing at, list that app's windows and raise, minimize or close the window you pick. It also lets the arrow keys work while the panel is open."),
           ("Screen Recording (optional)", "Only to take small pictures of windows for the panel. The pictures stay in memory and are never saved or sent anywhere. Without it you get a list of window titles instead.")],
     perm_note="TabView asks the first time it opens. You can change both later in System Settings › Privacy & Security.",
-    install_h="Install",
+    install_h="Install TabView on your Mac",
     install=["Download TabView.dmg and open it.", "Drag TabView to the Applications folder.", "Open TabView and allow the permissions it asks for."],
     install_note="TabView is signed with a Developer ID and notarized, so macOS opens it normally.",
-    faq_h="Questions",
+    facts_h="TabView at a glance",
+    facts=[("What it is", "A menu-bar app that shows window previews when you point at an app in the Mac Dock"),
+           ("Price", "Free. No trial, subscription or account"),
+           ("Version", "{version}"),
+           ("Works on", "macOS 14 Sonoma or later, Apple silicon and Intel"),
+           ("Languages", "English and Brazilian Portuguese"),
+           ("Data collected", "None"),
+           ("License", "MIT, with the source code on GitHub")],
+    faq_h="Questions about window previews in the Dock",
     faq=[("How do I see window previews in the Mac Dock?", "Install TabView and allow the Accessibility permission. Then rest the pointer on an app's icon in the Dock: a panel with a preview of each of its windows appears, and a click brings that window to the front."),
+         ("Can I see all windows of an app without installing anything?", "Yes. In macOS, Control-click the app in the Dock and choose Show All Windows, or press Control-Down Arrow for the app you are using. The windows spread out across the screen. TabView is for doing it from the Dock: rest the pointer on the icon and the windows appear in a small panel next to it."),
+         ("Is it like the taskbar previews in Windows?", "The idea is the same: point at an app, see its windows and click the one you want. TabView does it in the Mac Dock, and you can also minimize or close a window from its preview."),
          ("Is it really free?", "Yes. No trial, no subscription, no account. The code is on GitHub under the MIT License."),
          ("Does it send anything anywhere?", "No. TabView collects nothing. It only goes online once a day to check for a new version, and you can turn that off in Settings."),
-         ("Does it show windows on other desktops (Spaces) and in full screen?", "Yes. They appear marked Other Desktop, with their picture, and a click takes you to that desktop. Minimized windows show their picture too."),
+         ("Does it show windows on other desktops (Spaces) and in full screen?", "Yes. They appear marked Other Desktop, with their picture, and a click takes you to that desktop."),
+         ("Does it show minimized windows?", "Yes. They come after the open windows, dimmed and with a small badge. Click one to restore it."),
          ("Does it work with the Dock on the left or right, or on another display?", "Yes. The panel opens next to the Dock wherever it is, on whichever display shows it."),
          ("How do updates work?", "TabView checks for updates once a day and tells you in its menu-bar menu when there is a new version. You can also choose Check for Updates… at any time. Updates are the same signed and notarized releases published on GitHub."),
          ("Which Macs does it run on?", "macOS 14 Sonoma or later, on Apple silicon and Intel Macs."),
@@ -84,16 +95,16 @@ EN = dict(
 
 PT = dict(
     lang="pt-BR", path="pt/", other="", other_label="English", other_hreflang="en", og_locale="pt_BR",
-    title="TabView: prévias de janelas no Dock do Mac, grátis",
-    desc="App grátis e open source para Mac: passe o mouse sobre um app no Dock, veja uma prévia de cada janela dele e clique para ir direto a ela. macOS 14 ou superior.",
+    title="Prévia das janelas no Dock do Mac, app grátis | TabView",
+    desc="Passe o mouse sobre um app no Dock do Mac, veja a prévia de cada janela e clique na que você quer. Grátis, open source e sem conta. macOS 14 ou superior.",
     shot="assets/preview-pt-BR.png",
     shot_alt="Painel do TabView acima do Dock, mostrando quatro janelas de um app de notas, uma delas minimizada",
     eyebrow="Grátis e open source · macOS 14 ou superior",
-    h1="Veja todas as janelas <em>antes</em> de clicar.",
-    lead="Aponte para um app no Dock e o TabView mostra uma pequena imagem de cada janela dele. Clique em uma e exatamente essa janela vem para a frente.",
+    h1="Veja todas as janelas no Dock do Mac <em>antes</em> de clicar.",
+    lead="O TabView é um app grátis para Mac que mostra a prévia das janelas no Dock. Aponte para um app, veja uma miniatura de cada janela dele e clique em uma para trazê-la para a frente.",
     cta="Baixar para Mac", cta2="Ver no GitHub",
     meta="Versão <span data-version>{v}</span>{size} · Apple silicon e Intel · Assinado e notarizado",
-    what_h="O que ele faz",
+    what_h="O que o TabView faz no Dock",
     what=[("Passe o mouse e veja", "Deixe o ponteiro sobre um ícone do Dock e um painel com as janelas desse app aparece logo acima."),
           ("Clique e troque", "Clique numa imagem e essa janela vem para a frente. Janelas minimizadas voltam ao normal."),
           ("Arrume pelo painel", "Passe o mouse numa imagem para minimizar ou fechar a janela. O clique do meio também fecha."),
@@ -104,14 +115,25 @@ PT = dict(
     perm=[("Acessibilidade (obrigatória)", "Para perceber em qual ícone do Dock o mouse está, listar as janelas desse app e trazer para a frente, minimizar ou fechar a janela que você escolher. Também faz as setas funcionarem com o painel aberto."),
           ("Gravação de Tela (opcional)", "Só para tirar pequenas imagens das janelas para o painel. As imagens ficam na memória e nunca são salvas nem enviadas para lugar nenhum. Sem ela, você vê uma lista com os títulos das janelas.")],
     perm_note="O TabView pede as permissões na primeira vez que abre. Você pode mudar as duas depois em Ajustes do Sistema › Privacidade e Segurança.",
-    install_h="Instalar",
+    install_h="Instalar o TabView no Mac",
     install=["Baixe o TabView.dmg e abra.", "Arraste o TabView para a pasta Aplicativos.", "Abra o TabView e dê as permissões que ele pede."],
     install_note="O TabView é assinado com Developer ID e notarizado, então o macOS abre normalmente.",
-    faq_h="Perguntas",
+    facts_h="TabView em resumo",
+    facts=[("O que é", "Um app da barra de menus que mostra a prévia das janelas quando você aponta para um app no Dock do Mac"),
+           ("Preço", "Grátis. Sem período de teste, assinatura ou conta"),
+           ("Versão", "{version}"),
+           ("Funciona em", "macOS 14 Sonoma ou superior, Apple silicon e Intel"),
+           ("Idiomas", "Português do Brasil e inglês"),
+           ("Dados coletados", "Nenhum"),
+           ("Licença", "MIT, com o código-fonte no GitHub")],
+    faq_h="Perguntas sobre a prévia de janelas no Dock",
     faq=[("Como vejo prévias das janelas no Dock do Mac?", "Instale o TabView e dê a permissão de Acessibilidade. Depois deixe o ponteiro sobre o ícone de um app no Dock: aparece um painel com uma prévia de cada janela dele, e um clique traz essa janela para a frente."),
+         ("Como ver todas as janelas abertas de um app no Mac sem instalar nada?", "No próprio macOS, mantenha a tecla Control pressionada, clique no ícone do app no Dock e escolha Mostrar Todas as Janelas. Para o app que você está usando, pressione Control e a seta para baixo. As janelas se espalham pela tela. O TabView serve para fazer isso pelo Dock: deixe o ponteiro sobre o ícone e as janelas aparecem num pequeno painel ao lado dele."),
+         ("É como as miniaturas da barra de tarefas do Windows?", "A ideia é a mesma: apontar para um app, ver as janelas dele e clicar na que você quer. O TabView faz isso no Dock do Mac, e você também pode minimizar ou fechar uma janela pela prévia."),
          ("É grátis mesmo?", "Sim. Sem período de teste, sem assinatura, sem conta. O código está no GitHub com licença MIT."),
          ("Ele envia alguma coisa para algum lugar?", "Não. O TabView não coleta nada. Ele só usa a internet uma vez por dia para ver se há versão nova, e você pode desligar isso nos Ajustes."),
-         ("Mostra janelas de outras mesas (Spaces) e em tela cheia?", "Sim. Elas aparecem com a marca Outra mesa e com a imagem, e um clique leva você até essa mesa. Janelas minimizadas também mostram a imagem."),
+         ("Mostra janelas de outras mesas (Spaces) e em tela cheia?", "Sim. Elas aparecem com a marca Outra mesa e com a imagem, e um clique leva você até essa mesa."),
+         ("Mostra janelas minimizadas?", "Sim. Elas vêm depois das janelas abertas, esmaecidas e com uma pequena etiqueta. Clique em uma para ela voltar ao normal."),
          ("Funciona com o Dock à esquerda, à direita ou em outra tela?", "Sim. O painel abre ao lado do Dock, onde ele estiver, na tela em que ele aparece."),
          ("Como funcionam as atualizações?", "O TabView procura atualizações uma vez por dia e avisa no menu da barra de menus quando há versão nova. Você também pode escolher Procurar Atualizações… quando quiser. As atualizações são as mesmas versões assinadas e notarizadas publicadas no GitHub."),
          ("Em quais Macs funciona?", "macOS 14 Sonoma ou superior, em Macs com Apple silicon e Intel."),
@@ -147,12 +169,13 @@ def page(t):
     size = size_text(t["lang"])
     meta = t["meta"].format(v=e(VERSION), size=f' · <span data-size>{size}</span>' if size else ' <span data-size hidden></span>')
     app = {
-        "@type": "SoftwareApplication", "name": "TabView",
+        "@type": "SoftwareApplication", "@id": SITE + "#app", "name": "TabView", "alternateName": "TabView for Mac",
         "softwareVersion": VERSION, "operatingSystem": "macOS 14 or later", "applicationCategory": "UtilitiesApplication",
         "isAccessibleForFree": True, "license": "https://opensource.org/licenses/MIT",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "description": t["desc"], "url": canonical, "downloadUrl": DOWNLOAD, "inLanguage": t["lang"],
-        "image": SITE + "assets/icon-512.png", "screenshot": SITE + t["shot"], "codeRepository": REPO,
+        "description": t["desc"], "url": canonical, "downloadUrl": DOWNLOAD, "inLanguage": ["en", "pt-BR"],
+        "featureList": [f"{h}: {p}" for h, p in t["what"]], "releaseNotes": REPO + "/releases",
+        "image": SITE + "assets/icon-512.png", "screenshot": SITE + t["shot"], "sameAs": REPO,
         "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": DEV},
     }
     faq_ld = {"@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [
@@ -162,6 +185,8 @@ def page(t):
     perm = "\n".join(f'      <div class="perm"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["perm"])
     install = "\n".join(f"      <li>{e(s)}</li>" for s in t["install"])
     faq = "\n".join(f'      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t["faq"])
+    version = f'<span data-version>{e(VERSION)}</span>' + (f' (<span data-size>{size}</span>)' if size else "")
+    facts = "\n".join(f'      <div><dt>{e(k)}</dt><dd>{version if v == "{version}" else e(v)}</dd></div>' for k, v in t["facts"])
     links = " · ".join(f'<a href="{u}">{e(n)}</a>' for n, u in t["links"])
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -173,6 +198,7 @@ def page(t):
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en" href="{SITE}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE}pt/">
@@ -205,7 +231,7 @@ def page(t):
 </header>
 <main id="main">
   <section class="hero">
-    <img class="icon" src="{R}assets/icon-512.png" alt="" width="112" height="112">
+    <img class="icon" src="{R}assets/icon-336.webp" alt="" width="112" height="112">
     <p class="eyebrow">{e(t['eyebrow'])}</p>
     <h1>{t['h1']}</h1>
     <p class="lead">{e(t['lead'])}</p>
@@ -246,6 +272,13 @@ def page(t):
     </ol>
     <p class="note">{e(t['install_note'])}</p>
     <p class="ctas"><a class="btn primary" href="{DOWNLOAD}" data-dl>{e(t['cta'])}</a></p>
+  </section>
+
+  <section id="facts">
+    <h2>{e(t['facts_h'])}</h2>
+    <dl class="facts">
+{facts}
+    </dl>
   </section>
 
   <section id="faq">
@@ -322,6 +355,10 @@ h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
 .steps li{counter-increment:s;display:flex;gap:14px;align-items:center}
 .steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 #install .note{margin-bottom:22px}
+.facts{max-width:820px;margin:0}
+.facts div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--muted)}
 .faq{max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;min-height:44px}
@@ -345,6 +382,7 @@ footer a{display:inline-block;padding:4px 0;color:inherit}
   #install .ctas .btn{flex:0 1 auto}
   .shot{margin:32px -6px 0}
   .shot img{border-radius:16px}
+  .facts div{grid-template-columns:1fr;gap:2px}
   .features li{padding:52px 18px 18px}.features li::before{top:16px;left:18px}
 }
 """
