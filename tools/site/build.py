@@ -17,12 +17,12 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "docs")
-SITE = "https://rafabittt.github.io/tabview/"
+SITE = "https://rafabitt.com.br/tabview/"
 REPO = "https://github.com/rafabittt/tabview"
 DEV = "https://github.com/rafabittt"
 DOWNLOAD = REPO + "/releases/latest/download/TabView.dmg"
-ALL_APPS = "https://rafabittt.github.io/"
-LASTMOD = "2026-12-22"  # update when the page text changes
+ALL_APPS = "https://rafabitt.com.br/"
+LASTMOD = "2026-12-25"  # update when the page text changes
 ALTS = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>'
         f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE}pt/"/>'
         f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>')
