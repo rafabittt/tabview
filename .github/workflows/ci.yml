@@ -16,6 +16,18 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
           xcodebuild -version
+      - name: Check Sparkle minimum version
+        run: |
+          # XcodeGen declares Sparkle in project.yml, outside Dependabot's Swift manifest.
+          minimum=$(ruby -ryaml -e 'puts YAML.safe_load(File.read("project.yml")).fetch("packages").fetch("Sparkle").fetch("from")')
+          if latest=$(curl -fsSL --max-time 15 -o /dev/null -w '%{url_effective}' https://github.com/sparkle-project/Sparkle/releases/latest); then
+            version=${latest##*/}
+            if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && ruby -e 'exit(Gem::Version.new(ARGV[0]) > Gem::Version.new(ARGV[1]))' "$version" "$minimum"; then
+              echo "::warning file=project.yml::Sparkle $version is available. Review the minimum version ($minimum)."
+            fi
+          else
+            echo "::warning::Could not check the latest Sparkle release."
+          fi
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate project
